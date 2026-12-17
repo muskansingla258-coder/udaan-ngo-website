@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Heart, Download, ChevronDown, ChevronUp, Briefcase, 
   ArrowRight, CheckCircle2, Building, HandHeart, 
-  FileCheck, Sparkles 
+  FileCheck, Sparkles, GraduationCap, BookOpen, Users, 
+  Clock, Laptop, MapPin, Award, Layers, UserCheck
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { isValidEmail, appendToStorageList } from '../utils/formHelpers';
+import Breadcrumbs from '../components/Breadcrumbs';
+import FormField from '../components/common/FormField';
+import SelectField from '../components/common/SelectField';
+import TextareaField from '../components/common/TextareaField';
 import { jobOpenings, volunteerFAQs } from '../data/jobsData';
 import JobDetailModal from '../components/JobDetailModal';
 import './GetInvolved.css';
@@ -28,6 +35,8 @@ export default function GetInvolved({ onOpenDonate, showToast }) {
     areaOfInterest: '',
     message: ''
   });
+  const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
   const [isSubmittingVolunteer, setIsSubmittingVolunteer] = useState(false);
   const [isVolunteerSuccess, setIsVolunteerSuccess] = useState(false);
 
@@ -37,36 +46,56 @@ export default function GetInvolved({ onOpenDonate, showToast }) {
   // Job Modal state
   const [selectedJob, setSelectedJob] = useState(null);
 
+  const validate = () => {
+    const errs = {};
+    if (!volunteerForm.fullName.trim()) errs.fullName = 'Full name is required';
+    if (!volunteerForm.email.trim()) {
+      errs.email = 'Email address is required';
+    } else if (!isValidEmail(volunteerForm.email)) {
+      errs.email = 'Please enter a valid email address';
+    }
+    if (!volunteerForm.areaOfInterest) {
+      errs.areaOfInterest = 'Please select your area of interest';
+    }
+    return errs;
+  };
+
   const handleVolunteerChange = (e) => {
     const { name, value } = e.target;
     setVolunteerForm((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
+  };
+
+  const handleBlur = (field) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const errs = validate();
+    setErrors(errs);
   };
 
   const handleVolunteerSubmit = (e) => {
     e.preventDefault();
-    if (!volunteerForm.fullName || !volunteerForm.email || !volunteerForm.areaOfInterest) {
-      showToast('Please fill out all required fields.', 'error');
+    const errs = validate();
+    setTouched({ fullName: true, email: true, areaOfInterest: true });
+
+    if (Object.keys(errs).length > 0) {
+      setErrors(errs);
+      if (showToast) showToast('Please fill out all required fields properly.', 'error');
       return;
     }
 
     setIsSubmittingVolunteer(true);
 
     setTimeout(() => {
-      try {
-        const volunteers = JSON.parse(localStorage.getItem('udaan_volunteers') || '[]');
-        volunteers.push({
-          ...volunteerForm,
-          registeredAt: new Date().toISOString()
-        });
-        localStorage.setItem('udaan_volunteers', JSON.stringify(volunteers));
-      } catch (err) {
-        console.error(err);
-      }
+      appendToStorageList('udaan_volunteers', {
+        ...volunteerForm,
+        registeredAt: new Date().toISOString()
+      });
 
       setIsSubmittingVolunteer(false);
       setIsVolunteerSuccess(true);
-      showToast('Thank you for volunteering with Udaan!', 'success');
+      if (showToast) showToast('Thank you for volunteering with Udaan!', 'success');
       setVolunteerForm({ fullName: '', email: '', areaOfInterest: '', message: '' });
+      setTouched({});
     }, 1000);
   };
 
@@ -83,6 +112,8 @@ export default function GetInvolved({ onOpenDonate, showToast }) {
 
   return (
     <main className="get-involved-page">
+      <Breadcrumbs items={[{ label: 'Get Involved' }]} />
+
       {/* 1. HERO SECTION */}
       <section className="gi-hero-section">
         <div className="container">
@@ -121,118 +152,124 @@ export default function GetInvolved({ onOpenDonate, showToast }) {
                   </button>
                 </div>
               ) : (
-                <form className="volunteer-form" onSubmit={handleVolunteerSubmit}>
+                <form className="volunteer-form" onSubmit={handleVolunteerSubmit} noValidate>
                   <div className="form-row-2">
-                    <div className="form-group">
-                      <label htmlFor="vol-fullName">Full Name</label>
-                      <input
-                        id="vol-fullName"
-                        type="text"
-                        name="fullName"
-                        required
-                        placeholder="Jane Doe"
-                        value={volunteerForm.fullName}
-                        onChange={handleVolunteerChange}
-                      />
-                    </div>
-                    <div className="form-group">
-                      <label htmlFor="vol-email">Email Address</label>
-                      <input
-                        id="vol-email"
-                        type="email"
-                        name="email"
-                        required
-                        placeholder="jane@example.com"
-                        value={volunteerForm.email}
-                        onChange={handleVolunteerChange}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label htmlFor="vol-areaOfInterest">Area of Interest</label>
-                    <select
-                      id="vol-areaOfInterest"
-                      name="areaOfInterest"
+                    <FormField
+                      id="vol-fullName"
+                      name="fullName"
+                      label="Full Name"
+                      placeholder="Jane Doe"
                       required
-                      value={volunteerForm.areaOfInterest}
+                      value={volunteerForm.fullName}
                       onChange={handleVolunteerChange}
-                    >
-                      <option value="">Select an area...</option>
-                      <option value="teaching">Education & Remedial Teaching</option>
-                      <option value="healthcare">Mobile Health Camp Assistance</option>
-                      <option value="digital">Coding & Digital Literacy Mentorship</option>
-                      <option value="fundraising">Community Fundraising & Events</option>
-                      <option value="content">Creative Content & Photography</option>
-                    </select>
+                      onBlur={() => handleBlur('fullName')}
+                      error={errors.fullName}
+                      touched={touched.fullName}
+                    />
+
+                    <FormField
+                      id="vol-email"
+                      name="email"
+                      type="email"
+                      label="Email Address"
+                      placeholder="jane@example.com"
+                      required
+                      value={volunteerForm.email}
+                      onChange={handleVolunteerChange}
+                      onBlur={() => handleBlur('email')}
+                      error={errors.email}
+                      touched={touched.email}
+                    />
                   </div>
 
-                  <div className="form-group">
-                    <label htmlFor="vol-message">Brief Message (Optional)</label>
-                    <textarea
-                      id="vol-message"
-                      name="message"
-                      rows="3"
-                      placeholder="Tell us a bit about why you want to join..."
-                      value={volunteerForm.message}
-                      onChange={handleVolunteerChange}
-                    ></textarea>
-                  </div>
+                  <SelectField
+                    id="vol-areaOfInterest"
+                    name="areaOfInterest"
+                    label="Area of Interest"
+                    required
+                    value={volunteerForm.areaOfInterest}
+                    onChange={handleVolunteerChange}
+                    onBlur={() => handleBlur('areaOfInterest')}
+                    error={errors.areaOfInterest}
+                    touched={touched.areaOfInterest}
+                    placeholder="Select an area..."
+                    options={[
+                      { value: 'teaching', label: 'Education & Remedial Teaching' },
+                      { value: 'healthcare', label: 'Mobile Health Camp Assistance' },
+                      { value: 'digital', label: 'Coding & Digital Literacy Mentorship' },
+                      { value: 'events', label: 'Community Outreach & Campus Drives' },
+                      { value: 'content', label: 'Creative Content & Photography' }
+                    ]}
+                  />
+
+                  <TextareaField
+                    id="vol-message"
+                    name="message"
+                    label="Brief Message (Optional)"
+                    placeholder="Tell us a bit about why you want to join and your availability..."
+                    rows={3}
+                    maxLength={300}
+                    value={volunteerForm.message}
+                    onChange={handleVolunteerChange}
+                  />
 
                   <button 
                     type="submit" 
                     className="btn-primary btn-submit-volunteer"
                     disabled={isSubmittingVolunteer}
                   >
-                    {isSubmittingVolunteer ? 'Submitting...' : 'Submit Interest'}
+                    {isSubmittingVolunteer ? 'Submitting Application...' : 'Submit Volunteer Application'}
                   </button>
                 </form>
               )}
             </div>
 
-            {/* Right Column: Fund the Mission & Fundraising Toolkit */}
+            {/* Right Column: Volunteer Passport & Volunteer Guide */}
             <div className="gi-right-col">
-              {/* Card A: Fund the Mission */}
+              {/* Card A: Volunteer Impact Highlights */}
               <div className="mission-fund-card">
                 <div className="card-top-tag">
                   <span className="badge-pill badge-gold">
-                    <Heart size={14} /> Donate
+                    <CheckCircle2 size={14} /> Volunteer Impact
                   </span>
                 </div>
-                <h3 className="gi-side-card-title">Fund the Mission</h3>
+                <h3 className="gi-side-card-title">Join 4,200+ Volunteers</h3>
                 <p className="gi-side-card-desc">
-                  Your financial support directly funds our transparent, high-impact projects.
+                  Every volunteer hour directly powers remedial tutoring, nutritional meal prep, and pediatric wellness checkups across our learning centers.
                 </p>
 
                 <div className="monthly-goal-wrap">
                   <div className="monthly-goal-header">
-                    <span>Monthly Goal</span>
-                    <span className="goal-pct">75%</span>
+                    <span>Verified Mentorship</span>
+                    <span className="goal-pct">100% Impact</span>
                   </div>
                   <div className="goal-progress-bar">
-                    <div className="goal-progress-fill" style={{ width: '75%' }}></div>
+                    <div 
+                      className="goal-progress-fill" 
+                      style={{ width: '100%' }}
+                    ></div>
                   </div>
                 </div>
 
-                <button 
-                  type="button" 
+                <a 
+                  href="#volunteer-form" 
                   className="btn-gold btn-full-width"
-                  onClick={onOpenDonate}
+                  style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}
                 >
-                  Make a Donation
-                </button>
+                  Start Your Journey
+                </a>
               </div>
 
-              {/* Card B: Fundraising Toolkit */}
+              {/* Card B: Volunteer Onboarding Guide */}
               <div className="toolkit-card">
                 <div className="card-top-tag">
                   <span className="badge-pill badge-soft">
-                    <FileCheck size={14} /> Toolkit
+                    <FileCheck size={14} /> Volunteer Guide
                   </span>
                 </div>
-                <h3 className="gi-side-card-title">Fundraising Toolkit</h3>
+                <h3 className="gi-side-card-title">Volunteer Orientation Guide</h3>
                 <p className="gi-side-card-desc">
-                  Start your own campaign for Udaan. Get all the resources you need to rally your community.
+                  Download our child safeguarding policies, lesson plans, and clinic volunteer protocols.
                 </p>
 
                 <button 
@@ -267,6 +304,245 @@ export default function GetInvolved({ onOpenDonate, showToast }) {
                 Partner With Us
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3B. COLLEGE PARTNERSHIPS & STUDENT CHAPTERS */}
+      <section className="section-padding bg-peach-light">
+        <div className="container">
+          <div className="section-title-wrap">
+            <span className="badge-pill badge-orange">Youth In Action</span>
+            <h2 className="section-title">College Chapters & NSS Partnerships</h2>
+            <p className="section-subtitle">
+              We collaborate with undergraduate colleges, university NSS wings, and student social cells to mobilize youth educators across India.
+            </p>
+          </div>
+
+          <div className="college-partnerships-grid">
+            <div className="college-p-card">
+              <GraduationCap size={32} color="#e86014" />
+              <h3>NSS & Social Cells</h3>
+              <p>Form an accredited Udaan chapter on your campus. Students receive verified volunteer hours and field leadership experience.</p>
+              <ul className="college-perks-list">
+                <li><CheckCircle2 size={14} color="#16a34a" /> Semester teaching fellowships</li>
+                <li><CheckCircle2 size={14} color="#16a34a" /> Official university credits & letters</li>
+              </ul>
+            </div>
+
+            <div className="college-p-card">
+              <Award size={32} color="#f5a623" />
+              <h3>Campus Ambassadors</h3>
+              <p>Represent Udaan at your university. Lead annual book donation drives, organize youth conferences, and rally peers for social equity.</p>
+              <ul className="college-perks-list">
+                <li><CheckCircle2 size={14} color="#16a34a" /> Executive leadership mentoring</li>
+                <li><CheckCircle2 size={14} color="#16a34a" /> Exclusive symposium passes</li>
+              </ul>
+            </div>
+
+            <div className="college-p-card">
+              <Laptop size={32} color="#e86014" />
+              <h3>Tech & Research Projects</h3>
+              <p>Computer science and social work students can build digital literacy games, open-source learning apps, or conduct field surveys.</p>
+              <ul className="college-perks-list">
+                <li><CheckCircle2 size={14} color="#16a34a" /> Real-world open source portfolio</li>
+                <li><CheckCircle2 size={14} color="#16a34a" /> Guidance from senior developers</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3C. BOOK DONATION DRIVES */}
+      <section className="section-padding bg-white">
+        <div className="container">
+          <div className="book-drive-banner">
+            <div className="book-drive-text">
+              <span className="badge-pill badge-gold">Literacy Campaign</span>
+              <h2>Share the Gift of Reading: Community Book Drives</h2>
+              <p>
+                Have gently-used children's storybooks, textbooks, or illustrated encyclopedias at home?
+                Donate them to our village reading centers and help build libraries for first-generation learners.
+              </p>
+
+              <div className="book-wishlist-box">
+                <h4>What We Collect:</h4>
+                <div className="wishlist-tags-row">
+                  <span className="w-tag">Children's Storybooks (Hindi/English)</span>
+                  <span className="w-tag">Elementary Math & Science Textbooks</span>
+                  <span className="w-tag">Panchatantra & Folk Tales</span>
+                  <span className="w-tag">Unused Drawing Books & Crayons</span>
+                  <span className="w-tag">School Backpacks</span>
+                </div>
+              </div>
+
+              <div className="drop-centers-row">
+                <MapPin size={18} color="#e86014" />
+                <span>Drop-off centers operating in New Delhi, Gurugram, Mumbai, and Jaipur.</span>
+              </div>
+            </div>
+
+            <div className="book-drive-action-box">
+              <BookOpen size={48} color="#e86014" />
+              <h3>Start a Campus Drive</h3>
+              <p>Download our step-by-step kit to organize a weekend book collection drive at your society or campus.</p>
+              <button 
+                type="button" 
+                className="btn-primary"
+                onClick={handleDownloadToolkit}
+              >
+                <Download size={16} /> Download Book Drive Kit
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3D. ACTIVE FUNDRAISING CAMPAIGNS */}
+      <section className="section-padding bg-warm">
+        <div className="container">
+          <div className="section-title-wrap">
+            <span className="badge-pill badge-orange">Grassroots Appeals</span>
+            <h2 className="section-title">Active Community Campaigns</h2>
+            <p className="section-subtitle">
+              Sponsor targeted resource packages for children preparing for school admissions.
+            </p>
+          </div>
+
+          <div className="gi-campaigns-grid">
+            <div className="gi-campaign-card">
+              <span className="gi-camp-tag">Education</span>
+              <h3>Pack a Bag for School Campaign</h3>
+              <p>Providing 500 out-of-school children with comprehensive kits including durable backpacks, notebooks, uniform pairs, and geometry tools.</p>
+              
+              <div className="gi-camp-progress">
+                <div className="gi-progress-header">
+                  <span>₹2,45,000 raised</span>
+                  <span className="gi-pct">70%</span>
+                </div>
+                <div className="gi-bar-track">
+                  <div className="gi-bar-fill" style={{ width: '70%' }}></div>
+                </div>
+                <span className="gi-goal-sub">Goal: ₹3,50,000 &bull; 18 days left</span>
+              </div>
+
+              <button 
+                type="button" 
+                className="btn-primary btn-full-width"
+                onClick={() => {
+                  if (showToast) showToast('Thank you! We registered your interest for Pack a Bag for School.', 'success');
+                }}
+              >
+                Support Campaign
+              </button>
+            </div>
+
+            <div className="gi-campaign-card">
+              <span className="gi-camp-tag">Nutrition</span>
+              <h3>Winter Nutrition & Warmth Drive</h3>
+              <p>Delivering daily hot fortified porridge and thermal sweaters to 800 preschool children in informal slum settlements through winter.</p>
+              
+              <div className="gi-camp-progress">
+                <div className="gi-progress-header">
+                  <span>₹1,88,000 resources deployed</span>
+                  <span className="gi-pct">75%</span>
+                </div>
+                <div className="gi-bar-track">
+                  <div className="gi-bar-fill" style={{ width: '75%' }}></div>
+                </div>
+                <span className="gi-goal-sub">Target: 800 children &bull; 24 days active</span>
+              </div>
+
+              <button 
+                type="button" 
+                className="btn-primary btn-full-width"
+                onClick={() => {
+                  if (showToast) showToast('Thank you! We registered your interest for Winter Nutrition Drive.', 'success');
+                }}
+              >
+                Support Meal Drive
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3E. VOLUNTEER ROLE COMPARISON MATRIX */}
+      <section className="section-padding bg-white">
+        <div className="container">
+          <div className="section-title-wrap">
+            <span className="badge-pill badge-gold">Choose Your Fit</span>
+            <h2 className="section-title">Volunteer Role Comparison</h2>
+            <p className="section-subtitle">
+              Compare time commitments, engagement modes, and skill requirements to find your ideal volunteering opportunity.
+            </p>
+          </div>
+
+          <div className="role-matrix-table-wrap">
+            <table className="role-matrix-table" aria-label="Volunteer role comparison table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Commitment</th>
+                  <th>Mode</th>
+                  <th>Core Skills</th>
+                  <th>Direct Impact</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Weekend Remedial Educator</strong></td>
+                  <td>2–4 hrs / week (Sundays)</td>
+                  <td><span className="badge-pill badge-orange">In-Person</span></td>
+                  <td>Empathy, basic Hindi & Math</td>
+                  <td>Teaches 15 children foundational literacy</td>
+                  <td>
+                    <a href="#vol-fullName" className="btn-table-action">Apply Now</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Digital Skills & Coding Mentor</strong></td>
+                  <td>2 hrs / week (Flexible)</td>
+                  <td><span className="badge-pill badge-soft">Hybrid / Remote</span></td>
+                  <td>Basic Scratch, Python or Web</td>
+                  <td>Equips adolescent girls with tech skills</td>
+                  <td>
+                    <a href="#vol-fullName" className="btn-table-action">Apply Now</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Healthcare Camp Coordinator</strong></td>
+                  <td>1 full Saturday / month</td>
+                  <td><span className="badge-pill badge-orange">In-Person</span></td>
+                  <td>Event logistics, first aid</td>
+                  <td>Facilitates doctor consultations for 150 kids</td>
+                  <td>
+                    <a href="#vol-fullName" className="btn-table-action">Apply Now</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Creative Arts & Storytelling Lead</strong></td>
+                  <td>3 hrs / alternate weeks</td>
+                  <td><span className="badge-pill badge-orange">In-Person</span></td>
+                  <td>Drama, painting, music</td>
+                  <td>Expressional therapy for trauma recovery</td>
+                  <td>
+                    <a href="#vol-fullName" className="btn-table-action">Apply Now</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Content & Translation Volunteer</strong></td>
+                  <td>Project-based (Remote)</td>
+                  <td><span className="badge-pill badge-gold">100% Online</span></td>
+                  <td>Hindi/English writing, design</td>
+                  <td>Translates learning worksheets and guides</td>
+                  <td>
+                    <a href="#vol-fullName" className="btn-table-action">Apply Now</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>

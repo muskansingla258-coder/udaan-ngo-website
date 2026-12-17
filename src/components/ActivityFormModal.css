@@ -1,0 +1,47 @@
+.activity-form-modal-card {
+  max-width: 600px;
+}
+
+.activity-form-header {
+  margin-bottom: 18px;
+}
+
+.activity-form-header h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 8px 0 4px;
+}
+
+.activity-form-header p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.activity-crud-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activity-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.activity-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+@media (max-width: 560px) {
+  .activity-form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

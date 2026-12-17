@@ -1,4 +1,23 @@
+# Dependencies
 node_modules/
+
+# Production build output (re-created by `npm run build`)
 dist/
+
+# Test coverage
+coverage/
+
+# Environment files (keep secrets out of Git)
 .env
+.env.local
+
+# Editor / OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
 .DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log*
+*.log

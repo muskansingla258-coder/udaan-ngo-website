@@ -1,0 +1,392 @@
+.donation-centre-page {
+  background-color: var(--bg-page);
+}
+
+.don-hero-section {
+  padding: 60px 0 36px;
+  background: linear-gradient(180deg, var(--bg-card-warm) 0%, var(--bg-page) 100%);
+}
+
+.demo-disclaimer-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-gold);
+  border-left: 5px solid var(--primary-orange);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  max-width: 900px;
+  margin: 32px auto 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.disclaimer-text strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--primary-orange);
+  margin-bottom: 4px;
+}
+
+.disclaimer-text p {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Campaigns Grid */
+.campaigns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.campaign-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.campaign-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.campaign-img-wrap {
+  position: relative;
+  height: 220px;
+}
+
+.campaign-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campaign-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: var(--primary-orange);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.campaign-tag-pill {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background-color: rgba(0, 0, 0, 0.65);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.campaign-card-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.campaign-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.campaign-summary {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.campaign-tangible-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--primary-light);
+  border: 1px dashed rgba(232, 96, 20, 0.3);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--primary-orange);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.campaign-progress-block {
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+
+.progress-labels-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.raised-amount {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.raised-amount small {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.pct-label {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+}
+
+.camp-progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--border-light);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.camp-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-gold) 0%, var(--primary-orange) 100%);
+  border-radius: var(--radius-full);
+}
+
+.progress-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.progress-meta-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-support-campaign {
+  width: 100%;
+}
+
+/* Contribution Tiers Grid */
+.contribution-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tier-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast);
+}
+
+.tier-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-gold);
+}
+
+.tier-card-header {
+  margin-bottom: 14px;
+}
+
+.tier-amount-pill {
+  display: inline-block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+  background-color: var(--primary-light);
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  margin-bottom: 10px;
+}
+
+.tier-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.tier-impact {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.btn-tier-action {
+  width: 100%;
+}
+
+/* Trust & Tax Banner */
+.trust-tax-banner {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 40px;
+  background-color: var(--bg-card-warm);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  align-items: center;
+}
+
+.tt-content-col h2 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+.tt-content-col p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.tt-points-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tt-point {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-body);
+  font-weight: 600;
+}
+
+.tt-side-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tt-side-card h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.tt-side-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* FAQs */
+.donation-faqs-wrap {
+  max-width: 840px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-card-item {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: all var(--transition-fast);
+}
+
+.faq-card-item.active {
+  border-color: var(--primary-orange);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-toggle-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  gap: 16px;
+}
+
+.faq-toggle-header:hover {
+  color: var(--primary-orange);
+}
+
+.faq-toggle-icon {
+  color: var(--primary-orange);
+  flex-shrink: 0;
+}
+
+.faq-body-content {
+  padding: 0 24px 20px;
+  font-size: 0.92rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  border-top: 1px solid var(--border-light);
+  padding-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .campaigns-grid {
+    grid-template-columns: 1fr;
+  }
+  .contribution-tiers-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .trust-tax-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .contribution-tiers-grid {
+    grid-template-columns: 1fr;
+  }
+  .trust-tax-banner {
+    padding: 24px 16px;
+  }
+}

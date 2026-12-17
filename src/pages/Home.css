@@ -635,3 +635,480 @@
 .btn-subscribe-banner:hover {
   background-color: #000000;
 }
+
+/* ==========================================================================
+   ENHANCEMENT SECTIONS (A through G) FOR EVALUATION-II
+   ========================================================================== */
+
+/* Section A: Mission in Numbers */
+.mission-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.m-stat-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.m-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-medium);
+}
+
+.m-stat-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.m-stat-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.m-stat-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.demo-data-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 16px;
+}
+
+/* Section B: Our Focus Areas */
+.focus-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.focus-card {
+  background-color: var(--bg-card-warm);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.focus-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  background-color: #ffffff;
+  border-color: var(--border-gold);
+}
+
+.focus-icon-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.focus-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.focus-desc {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.focus-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--primary-orange);
+  transition: gap var(--transition-fast);
+}
+
+.focus-link:hover {
+  gap: 10px;
+}
+
+/* Section C: How Your Support Helps */
+.support-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.support-tier-card {
+  position: relative;
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+}
+
+.support-tier-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.support-tier-card.popular-tier {
+  border: 2px solid var(--primary-orange);
+  box-shadow: 0 8px 24px rgba(232, 96, 20, 0.15);
+}
+
+.popular-ribbon {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background-color: var(--primary-orange);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.tier-badge {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+  background-color: var(--primary-light);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 14px;
+  align-self: flex-start;
+}
+
+.support-tier-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.support-tier-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.btn-support-tier {
+  width: 100%;
+}
+
+/* Section D: Our Work Process Timeline */
+.work-process-timeline {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  position: relative;
+  margin-top: 16px;
+}
+
+.process-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.step-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-light);
+  border: 2px solid var(--primary-orange);
+  color: var(--primary-orange);
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(232, 96, 20, 0.15);
+}
+
+.step-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+}
+
+.step-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Section E: Upcoming Activities */
+.home-activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.home-event-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+}
+
+.home-event-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.home-event-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-orange);
+  margin-bottom: 10px;
+}
+
+.event-cat-badge {
+  align-self: flex-start;
+  margin-bottom: 12px;
+}
+
+.home-event-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+
+.home-event-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.home-event-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-body);
+  margin-bottom: 18px;
+}
+
+.home-event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary-orange);
+}
+
+.view-all-events-wrap {
+  text-align: center;
+}
+
+/* Section F: Featured Volunteer */
+.featured-volunteer-card {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px;
+  background-color: var(--bg-card-warm);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  align-items: center;
+}
+
+.fv-image-col {
+  position: relative;
+  height: 100%;
+  min-height: 380px;
+}
+
+.fv-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fv-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background-color: rgba(25, 20, 18, 0.85);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+}
+
+.fv-content-col {
+  padding: 36px 40px 36px 0;
+}
+
+.fv-name {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.fv-role {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+.fv-quote {
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-body);
+  line-height: 1.6;
+  border-left: 3px solid var(--primary-orange);
+  padding-left: 16px;
+  margin-bottom: 24px;
+}
+
+.fv-stats-row {
+  display: flex;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.fv-stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.fv-num {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+}
+
+.fv-stat-item span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fv-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fv-disclaimer {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-light);
+  font-size: 0.75rem;
+}
+
+/* Section G: Newsletter Notice */
+.newsletter-demo-tag {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 10px;
+  line-height: 1.4;
+  max-width: 500px;
+}
+
+@media (max-width: 992px) {
+  .mission-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .focus-areas-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .support-tiers-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .work-process-timeline {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .home-activities-grid {
+    grid-template-columns: 1fr;
+  }
+  .featured-volunteer-card {
+    grid-template-columns: 1fr;
+  }
+  .fv-content-col {
+    padding: 28px;
+  }
+  .fv-image-col {
+    min-height: 280px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mission-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .focus-areas-grid {
+    grid-template-columns: 1fr;
+  }
+  .support-tiers-grid {
+    grid-template-columns: 1fr;
+  }
+  .work-process-timeline {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+

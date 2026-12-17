@@ -453,3 +453,271 @@
   color: var(--text-muted);
   line-height: 1.55;
 }
+
+/* ==========================================================================
+   IMPACT ENHANCEMENTS FOR EVALUATION-II
+   ========================================================================== */
+
+/* Year-wise Selector */
+.year-selector-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.year-tab-btn {
+  padding: 10px 22px;
+  border-radius: var(--radius-full);
+  background-color: #ffffff;
+  border: 1.5px solid var(--border-medium);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-body);
+  transition: all var(--transition-fast);
+}
+
+.year-tab-btn:hover {
+  border-color: var(--primary-orange);
+  color: var(--primary-orange);
+}
+
+.year-tab-btn.active {
+  background-color: var(--primary-orange);
+  border-color: var(--primary-orange);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(232, 96, 20, 0.25);
+}
+
+.year-metrics-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.ym-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast);
+}
+
+.ym-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-orange);
+}
+
+.ym-value {
+  display: block;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.ym-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-body);
+}
+
+.demo-notice-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 16px;
+}
+
+/* Program Comparison Charts */
+.program-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.prog-comp-card {
+  background-color: var(--bg-card-warm);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.comp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 12px;
+}
+
+.comp-header h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.comp-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: #ffffff;
+  border: 1px solid var(--border-medium);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: var(--primary-orange);
+  white-space: nowrap;
+}
+
+.comp-reach {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary-orange);
+  margin-bottom: 12px;
+}
+
+.comp-bar-track {
+  width: 100%;
+  height: 10px;
+  background-color: #ffffff;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  margin-bottom: 12px;
+}
+
+.comp-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.fill-orange {
+  background-color: var(--primary-orange);
+}
+
+.fill-gold {
+  background-color: var(--accent-gold);
+}
+
+.fill-green {
+  background-color: #16a34a;
+}
+
+.fill-dark {
+  background-color: #27201b;
+}
+
+.comp-note {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Monthly Highlights */
+.monthly-highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.monthly-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast);
+}
+
+.monthly-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.m-val {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+  margin-bottom: 4px;
+}
+
+.m-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.monthly-card p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Report Action Pair */
+.report-action-pair {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.report-action-pair .report-download-btn {
+  flex: 1;
+}
+
+.report-preview-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-card-warm);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.report-preview-mini-btn:hover {
+  background-color: var(--primary-light);
+  border-color: var(--primary-orange);
+  color: var(--primary-orange);
+}
+
+@media (max-width: 992px) {
+  .year-metrics-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .program-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+  .monthly-highlights-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .year-metrics-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .monthly-highlights-grid {
+    grid-template-columns: 1fr;
+  }
+  .report-action-pair {
+    flex-direction: column;
+  }
+}
+

@@ -1,49 +1,69 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { Menu, X, Heart, Sparkles } from 'lucide-react';
+import {
+  Menu, X, Heart, ChevronDown, Calendar,
+  BookOpen, Handshake, HelpCircle, ShieldCheck, Award
+} from 'lucide-react';
+import { useVolunteerStore } from '../store/useVolunteerStore';
 import './Navbar.css';
 
+const PRIMARY_LINKS = [
+  { to: '/what-we-do', label: 'What We Do' },
+  { to: '/our-stories', label: 'Our Stories' },
+  { to: '/impact', label: 'Impact' },
+  { to: '/get-involved', label: 'Get Involved' }
+];
+
+const EXPLORE_LINKS = [
+  { to: '/activity-calendar', label: 'Activity Calendar', desc: 'Workshops, drives & RSVP', Icon: Calendar },
+  { to: '/learning-hub', label: 'Learning Hub', desc: 'Open Library books & quizzes', Icon: BookOpen },
+  { to: '/partners', label: 'Partners & Supporters', desc: 'Colleges, CSR & grassroots allies', Icon: Handshake },
+  { to: '/help', label: 'Help & FAQs', desc: 'Searchable knowledge base', Icon: HelpCircle }
+];
+
 /**
- * Navbar Component (Assigned to Person 1)
- * Syllabus Concepts:
- * - React Router NavLink with dynamic active class
- * - useState for mobile toggle and scroll shadow
- * - useEffect for scroll events & body scroll lock
- * - Semantic <header> and <nav> HTML5 tags
- * - Accessibility attributes (aria-expanded, aria-label)
+ * Navbar Component
+ * Shared navigation header with Explore dropdown, mobile drawer, and Zustand Passport badge.
  */
-export default function Navbar({ onOpenDonate }) {
+export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isExploreOpen, setIsExploreOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const location = useLocation();
+  const { pledgedActivities, openPledgeModal, isVolunteerSignedIn } = useVolunteerStore();
 
-  // Close mobile menu whenever route changes
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setIsExploreOpen(false);
   }, [location]);
 
-  // Track window scroll for adding shadow to sticky navbar
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setIsExploreOpen(false);
       }
     };
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
 
+    document.addEventListener('mousedown', handleClickOutside);
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen((prev) => !prev);
-  };
+  const isExploreRouteActive =
+    EXPLORE_LINKS.some((item) => item.to === location.pathname) ||
+    location.pathname.startsWith('/volunteer-portal');
+
+  const navClass = ({ isActive }) => `nav-link ${isActive ? 'active' : ''}`;
+  const mobileNavClass = ({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`;
 
   return (
     <header className={`navbar-header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
-        {/* Brand Logo */}
         <Link to="/" className="navbar-brand" aria-label="Udaan Foundation Home">
           <div className="brand-icon">
             <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -54,50 +74,81 @@ export default function Navbar({ onOpenDonate }) {
           <span className="brand-name">Udaan</span>
         </Link>
 
-        {/* Desktop Navigation Links */}
+        {/* Desktop Navigation */}
         <nav className="navbar-nav desktop-nav" aria-label="Main Navigation">
-          <NavLink 
-            to="/what-we-do" 
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+          {PRIMARY_LINKS.map((link) => (
+            <NavLink key={link.to} to={link.to} className={navClass}>
+              {link.label}
+            </NavLink>
+          ))}
+
+          {/* Explore Dropdown */}
+          <div
+            className={`nav-dropdown ${isExploreOpen ? 'open' : ''} ${isExploreRouteActive ? 'active-parent' : ''}`}
+            ref={dropdownRef}
           >
-            What We Do
-          </NavLink>
-          <NavLink 
-            to="/our-stories" 
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            Our Stories
-          </NavLink>
-          <NavLink 
-            to="/impact" 
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            Impact
-          </NavLink>
-          <NavLink 
-            to="/get-involved" 
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            Get Involved
+            <button
+              type="button"
+              className="nav-dropdown-trigger"
+              onClick={() => setIsExploreOpen((prev) => !prev)}
+              aria-expanded={isExploreOpen}
+            >
+              <span>Explore</span>
+              <ChevronDown size={14} className={`dropdown-arrow ${isExploreOpen ? 'rotated' : ''}`} />
+            </button>
+
+            {isExploreOpen && (
+              <div className="dropdown-menu" role="menu">
+                <div className="dropdown-arrow-indicator"></div>
+
+                {EXPLORE_LINKS.map(({ to, label, desc, Icon }) => (
+                  <Link key={to} to={to} className="dropdown-item" role="menuitem">
+                    <div className="item-icon-wrap"><Icon size={16} /></div>
+                    <div className="item-text">
+                      <strong>{label}</strong>
+                      <span>{desc}</span>
+                    </div>
+                  </Link>
+                ))}
+
+                <Link to="/volunteer-portal" className="dropdown-item" role="menuitem">
+                  <div className="item-icon-wrap"><ShieldCheck size={16} /></div>
+                  <div className="item-text">
+                    <strong>Volunteer Portal {isVolunteerSignedIn ? '(Active)' : '(Protected)'}</strong>
+                    <span>Nested dashboard & passport</span>
+                  </div>
+                </Link>
+              </div>
+            )}
+          </div>
+
+          <NavLink to="/contact" className={navClass}>
+            Contact
           </NavLink>
         </nav>
 
-        {/* CTA Button & Mobile Toggle */}
+        {/* CTA Actions */}
         <div className="navbar-actions">
-          <button 
-            type="button" 
-            className="btn-donate-nav" 
-            onClick={onOpenDonate}
-            aria-label="Open Donation Modal"
+          <button
+            type="button"
+            className="btn-pledge-badge"
+            onClick={openPledgeModal}
+            aria-label={`Open Volunteer Passport (${pledgedActivities.length} pledged)`}
+            title="View my pledged volunteer roles (Zustand Store)"
           >
-            Donate Now
+            <Award size={16} />
+            <span>Passport</span>
+            <span className="pledge-count-pill">{pledgedActivities.length}</span>
           </button>
 
-          {/* Mobile Hamburger Toggle */}
-          <button 
-            type="button" 
-            className="mobile-menu-toggle" 
-            onClick={toggleMobileMenu} 
+          <Link to="/get-involved" className="btn-donate-nav btn-volunteer-nav" aria-label="Volunteer With Us">
+            Volunteer With Us
+          </Link>
+
+          <button
+            type="button"
+            className="mobile-menu-toggle"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             aria-expanded={isMobileMenuOpen}
             aria-label="Toggle mobile menu"
           >
@@ -110,53 +161,43 @@ export default function Navbar({ onOpenDonate }) {
       {isMobileMenuOpen && (
         <div className="mobile-drawer">
           <nav className="mobile-nav-links" aria-label="Mobile Navigation">
-            <NavLink 
-              to="/" 
-              className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-            >
-              Home
-            </NavLink>
-            <NavLink 
-              to="/what-we-do" 
-              className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-            >
-              What We Do
-            </NavLink>
-            <NavLink 
-              to="/our-stories" 
-              className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-            >
-              Our Stories
-            </NavLink>
-            <NavLink 
-              to="/impact" 
-              className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-            >
-              Impact
-            </NavLink>
-            <NavLink 
-              to="/get-involved" 
-              className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-            >
-              Get Involved
-            </NavLink>
-            <NavLink 
-              to="/contact" 
-              className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
-            >
-              Contact Us
-            </NavLink>
+            <div className="mobile-menu-section-label">Core Navigation</div>
+            <NavLink to="/" className={mobileNavClass}>Home</NavLink>
+            {PRIMARY_LINKS.map((link) => (
+              <NavLink key={link.to} to={link.to} className={mobileNavClass}>
+                {link.label}
+              </NavLink>
+            ))}
 
-            <button 
-              type="button" 
-              className="btn-primary mobile-donate-btn"
+            <div className="mobile-menu-section-label">Explore & Features</div>
+            {EXPLORE_LINKS.map((link) => (
+              <NavLink key={link.to} to={link.to} className={mobileNavClass}>
+                {link.to === '/learning-hub' ? 'Learning Hub & Quizzes' : link.label}
+              </NavLink>
+            ))}
+            <NavLink to="/volunteer-portal" className={mobileNavClass}>
+              Volunteer Portal (Protected)
+            </NavLink>
+            <NavLink to="/contact" className={mobileNavClass}>Contact Us</NavLink>
+
+            <button
+              type="button"
+              className="mobile-pledge-btn"
               onClick={() => {
                 setIsMobileMenuOpen(false);
-                onOpenDonate();
+                openPledgeModal();
               }}
             >
-              <Heart size={18} fill="currentColor" /> Donate Now
+              <Award size={18} /> My Volunteer Passport ({pledgedActivities.length})
             </button>
+
+            <Link
+              to="/get-involved"
+              className="btn-primary mobile-donate-btn"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <Heart size={18} fill="currentColor" /> Volunteer With Us
+            </Link>
           </nav>
         </div>
       )}

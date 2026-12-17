@@ -38,6 +38,67 @@ export const featuredStories = [
     summary: 'Art therapy provided a safe space for trauma recovery. See how young artists are painting their paths forward and transforming public spaces in the city.',
     fullStory: 'Through Udaan\'s weekly expressional art workshops in Dharavi, over 300 children facing traumatic urban displacement found healing and voice through mural painting, sketching, and sculpture. In 2023, the children organized a municipal art gallery exhibition, selling artwork to fund school supplies for their younger siblings.',
     quote: '"When I hold a paintbrush, I feel I can reshape the world around me."'
+  },
+  {
+    id: 'rohit-digital-wings',
+    title: "Rohit's Digital Wings",
+    category: 'digital',
+    tag: 'DIGITAL LITERACY',
+    location: 'Haryana, India',
+    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80',
+    summary: 'A son of brick kiln workers, 13-year-old Rohit discovered educational computers at Udaan\'s village hub and now excels in digital arithmetic.',
+    fullStory: 'Rohit spent his early childhood migrating between seasonal kiln sites. When his family settled in Jhajjar, Udaan\'s solar learning center introduced him to interactive math tablets. Within 6 months, he accelerated from recognizing single digits to mastering complex multiplication and logic puzzles.',
+    quote: '"The screen is my window to the whole universe."'
+  },
+  {
+    id: 'mothers-of-hope',
+    title: 'The Mothers of Suposhan',
+    category: 'community',
+    tag: 'COMMUNITY IMPACT',
+    location: 'Odisha, India',
+    image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80',
+    summary: 'A self-help collective of tribal mothers banded together with Udaan to eliminate acute infant malnutrition across 14 remote hamlets.',
+    fullStory: 'In Koraput district, 32 tribal mothers organized a weekly community kitchen garden to cultivate drumstick, sweet potatoes, and ragi. Supported with seeds and training by Udaan, the collective established a zero-malnutrition standard across their panchayat, inspiring neighboring blocks.',
+    quote: '"When women unite for our children\'s health, no obstacle is insurmountable."'
+  }
+];
+
+export const galleryPhotos = [
+  {
+    id: 'gal-1',
+    image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80',
+    caption: 'Foundational reading circle in our Gurugram learning lab.',
+    tag: 'Education'
+  },
+  {
+    id: 'gal-2',
+    image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80',
+    caption: 'Children experimenting with science models during a weekend workshop.',
+    tag: 'STEM Labs'
+  },
+  {
+    id: 'gal-3',
+    image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80',
+    caption: 'Student mentors sharing digital tablets with young first-generation learners.',
+    tag: 'Digital Wings'
+  },
+  {
+    id: 'gal-4',
+    image: 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80',
+    caption: 'Mobile clinic van distributing pediatric vitamins and growth tracking charts.',
+    tag: 'Healthcare'
+  },
+  {
+    id: 'gal-5',
+    image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80',
+    caption: 'Expressive mural painting session during our annual street art festival.',
+    tag: 'Creative Arts'
+  },
+  {
+    id: 'gal-6',
+    image: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=600&q=80',
+    caption: 'Smiles of joy at our annual back-to-school book and stationery drive.',
+    tag: 'Community'
   }
 ];
 

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, memo } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import './Toast.css';
 
@@ -7,9 +7,9 @@ import './Toast.css';
  * Syllabus Concepts:
  * - Conditional rendering
  * - useEffect with setTimeout cleanup for auto-dismiss
- * - CSS animations
+ * - Performance optimization via React.memo
  */
-export default function Toast({ message, type = 'success', onClose, duration = 4000 }) {
+function Toast({ message, type = 'success', onClose, duration = 4000 }) {
   useEffect(() => {
     if (!message) return;
     const timer = setTimeout(() => {
@@ -35,3 +35,5 @@ export default function Toast({ message, type = 'success', onClose, duration = 4
     </div>
   );
 }
+
+export default memo(Toast);

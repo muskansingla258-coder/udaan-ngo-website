@@ -2,9 +2,12 @@ import React, { useState } from 'react';
 import { 
   GraduationCap, Download, CheckSquare, Search, 
   TrendingUp, Utensils, HeartHandshake, Users, 
-  Activity, ShieldCheck, CheckCircle2, ArrowUpRight 
+  Activity, ShieldCheck, CheckCircle2, ArrowUpRight,
+  Info, BarChart, Calendar, Eye, Sparkles
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import Breadcrumbs from '../components/Breadcrumbs';
+import ReportPreviewModal from '../components/ReportPreviewModal';
 import { 
   impactMetrics, yearlyGrowthData, sdgGoals, 
   impactReports, impactMethodologies 
@@ -15,25 +18,39 @@ import './Impact.css';
  * Impact Page (Assigned to Person 3)
  * Syllabus Concepts Demonstrated:
  * - Dynamic data visualization & bar calculations
- * - Simulated File Download event handling
+ * - Simulated File Download event handling & Report Preview Modal
+ * - Year-wise interactive tab switcher (useState)
+ * - Program comparison metrics and monthly activity cards
  * - CSS Grid & Responsive design
  * - Component composition and modular UI
- * - Accessible SVG icons & semantic tags
  */
 export default function Impact({ showToast }) {
-  useDocumentTitle('Impact');
+  useDocumentTitle('Impact Metrics & Reports');
 
   const maxGrowthValue = 130000;
+  const [selectedYear, setSelectedYear] = useState('2024');
+  const [selectedPreviewReport, setSelectedPreviewReport] = useState(null);
+
+  const yearSummaries = {
+    '2021': { enrolled: '45,000', meals: '92,000', vans: '140 visits', volunteerHrs: '8,400 hrs' },
+    '2022': { enrolled: '68,000', meals: '1,45,000', vans: '280 visits', volunteerHrs: '14,200 hrs' },
+    '2023': { enrolled: '92,000', meals: '2,10,000', vans: '420 visits', volunteerHrs: '22,000 hrs' },
+    '2024': { enrolled: '1,24,500', meals: '2,90,000', vans: '620 visits', volunteerHrs: '32,500 hrs' },
+    '2025 Target': { enrolled: '1,50,000', meals: '3,80,000', vans: '850 visits', volunteerHrs: '45,000 hrs' }
+  };
 
   const handleDownloadReport = (report) => {
-    showToast(`Downloading "${report.title}" (${report.fileSize})...`, 'info');
-    setTimeout(() => {
-      showToast(`"${report.title}" downloaded successfully!`, 'success');
-    }, 1500);
+    if (showToast) {
+      showToast(`Downloading "${report.title}" (${report.fileSize})...`, 'info');
+      setTimeout(() => {
+        showToast(`"${report.title}" downloaded successfully!`, 'success');
+      }, 1500);
+    }
   };
 
   return (
     <main className="impact-page">
+      <Breadcrumbs items={[{ label: 'Impact Metrics' }]} />
       {/* 1. HERO SECTION */}
       <section className="impact-hero-section">
         <div className="container">
@@ -152,6 +169,158 @@ export default function Impact({ showToast }) {
         </div>
       </section>
 
+      {/* 3B. YEAR-WISE IMPACT SUMMARIES (INTERACTIVE SELECTOR) */}
+      <section className="section-padding bg-light">
+        <div className="container">
+          <div className="section-title-wrap">
+            <span className="badge-pill badge-orange">Annual Growth Records</span>
+            <h2 className="section-title">
+              Year-by-Year <span className="highlight">Milestone Progress</span>
+            </h2>
+            <p className="section-subtitle">
+              Inspect our operational scaling across previous financial years and projected 2025 growth targets.
+            </p>
+          </div>
+
+          {/* Year Tabs */}
+          <div className="year-selector-tabs">
+            {Object.keys(yearSummaries).map((yr) => (
+              <button
+                key={yr}
+                type="button"
+                className={`year-tab-btn ${selectedYear === yr ? 'active' : ''}`}
+                onClick={() => setSelectedYear(yr)}
+              >
+                {yr}
+              </button>
+            ))}
+          </div>
+
+          {/* Year Metric Cards */}
+          <div className="year-metrics-cards-grid">
+            <div className="ym-card">
+              <span className="ym-value">{yearSummaries[selectedYear].enrolled}</span>
+              <span className="ym-label">Children Enrolled & Retained</span>
+            </div>
+            <div className="ym-card">
+              <span className="ym-value">{yearSummaries[selectedYear].meals}</span>
+              <span className="ym-label">Fortified Meals Distributed</span>
+            </div>
+            <div className="ym-card">
+              <span className="ym-value">{yearSummaries[selectedYear].vans}</span>
+              <span className="ym-label">Mobile Clinic Field Deployments</span>
+            </div>
+            <div className="ym-card">
+              <span className="ym-value">{yearSummaries[selectedYear].volunteerHrs}</span>
+              <span className="ym-label">Dedicated Volunteer Tutoring Hours</span>
+            </div>
+          </div>
+
+          <div className="demo-notice-row">
+            <Info size={14} />
+            <span>Illustrative demonstration figures prepared for Evaluation-II.</span>
+          </div>
+        </div>
+      </section>
+
+      {/* 3C. PROGRAM COMPARISON CHARTS */}
+      <section className="section-padding bg-white">
+        <div className="container">
+          <div className="section-title-wrap">
+            <span className="badge-pill badge-gold">Domain Analysis</span>
+            <h2 className="section-title">Program Reach Comparison</h2>
+            <p className="section-subtitle">Comparative assessment of community reach and target goal achievement by sector.</p>
+          </div>
+
+          <div className="program-comparison-grid">
+            <div className="prog-comp-card">
+              <div className="comp-header">
+                <h4>Child Education & Schooling</h4>
+                <span className="comp-badge">92% of Annual Target</span>
+              </div>
+              <p className="comp-reach">45,200 Children Reached</p>
+              <div className="comp-bar-track">
+                <div className="comp-bar-fill fill-orange" style={{ width: '92%' }}></div>
+              </div>
+              <p className="comp-note">34 Learning Labs &bull; 180 Remedial Tutors deployed</p>
+            </div>
+
+            <div className="prog-comp-card">
+              <div className="comp-header">
+                <h4>Nutrition & Maternal Care</h4>
+                <span className="comp-badge">88% of Annual Target</span>
+              </div>
+              <p className="comp-reach">78,000 Mothers & Infants Protected</p>
+              <div className="comp-bar-track">
+                <div className="comp-bar-fill fill-gold" style={{ width: '88%' }}></div>
+              </div>
+              <p className="comp-note">2,90,000 Fortified meals &bull; 4 Mobile clinic vans</p>
+            </div>
+
+            <div className="prog-comp-card">
+              <div className="comp-header">
+                <h4>Digital Literacy & STEM</h4>
+                <span className="comp-badge">74% of Annual Target</span>
+              </div>
+              <p className="comp-reach">18,500 Teenagers Mentored</p>
+              <div className="comp-bar-track">
+                <div className="comp-bar-fill fill-green" style={{ width: '74%' }}></div>
+              </div>
+              <p className="comp-note">16 Solar-Powered Computer Hubs &bull; Coding workshops</p>
+            </div>
+
+            <div className="prog-comp-card">
+              <div className="comp-header">
+                <h4>Child Protection & Rights</h4>
+                <span className="comp-badge">80% of Annual Target</span>
+              </div>
+              <p className="comp-reach">1,200+ Rescued & Rehabilitated</p>
+              <div className="comp-bar-track">
+                <div className="comp-bar-fill fill-dark" style={{ width: '80%' }}></div>
+              </div>
+              <p className="comp-note">Anti-child labor vigilance &bull; Safe emergency shelters</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3D. MONTHLY ACTIVITY SUMMARIES */}
+      <section className="section-padding bg-peach-light">
+        <div className="container">
+          <div className="section-title-wrap">
+            <span className="badge-pill badge-orange">Continuous Action</span>
+            <h2 className="section-title">Monthly Operational Averages</h2>
+            <p className="section-subtitle">Consistent grassroots presence delivering predictable outcomes month after month.</p>
+          </div>
+
+          <div className="monthly-highlights-grid">
+            <div className="monthly-card">
+              <span className="m-val">24,000+</span>
+              <span className="m-title">Free Hot Meals Served</span>
+              <p>Daily micro-nutrient porridge across 28 slum clusters.</p>
+            </div>
+
+            <div className="monthly-card">
+              <span className="m-val">52</span>
+              <span className="m-title">Pediatric Health Screenings</span>
+              <p>Conducted via all-terrain mobile clinic vans in remote villages.</p>
+            </div>
+
+            <div className="monthly-card">
+              <span className="m-val">1,200+</span>
+              <span className="m-title">Hours of Remedial Teaching</span>
+              <p>Delivered by dedicated college volunteer mentors weekly.</p>
+            </div>
+
+            <div className="monthly-card">
+              <span className="m-val">1,500+</span>
+              <span className="m-title">Books Cataloged & Loaned</span>
+              <p>Circulated through our solar learning libraries and book drives.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 4. GLOBAL GOALS ALIGNMENT (SDGs) */}
       <section className="section-padding bg-warm">
         <div className="container">
@@ -198,30 +367,46 @@ export default function Impact({ showToast }) {
         </div>
       </section>
 
-      {/* 5. TRANSPARENCY IN ACTION (REPORT DOWNLOADS) */}
+      {/* 5. ANNUAL REPORTS & IMPACT RESEARCH */}
       <section className="section-padding bg-white" id="reports">
         <div className="container">
           <div className="transparency-action-banner">
             <div className="transparency-action-text">
-              <h2>Transparency in Action</h2>
+              <h2>Annual Reports & Impact Research</h2>
               <p>
-                Dive deeper into our data, financials, and comprehensive impact analysis.
-                Download our latest reports to see exactly how resources are allocated.
+                Dive deeper into our educational outcomes, health surveys, and verified field milestones.
+                Preview or download our latest programmatic reports to see our sustainable community impact.
               </p>
             </div>
 
             <div className="report-downloads-col">
               {impactReports.map((rep) => (
-                <button
-                  key={rep.id}
-                  type="button"
-                  className="report-download-btn"
-                  onClick={() => handleDownloadReport(rep)}
-                  aria-label={`Download ${rep.title}`}
-                >
-                  <span>{rep.title}</span>
-                  <Download size={18} />
-                </button>
+                <div key={rep.id} className="report-action-pair">
+                  <button
+                    type="button"
+                    className="report-download-btn"
+                    onClick={() => handleDownloadReport(rep)}
+                    aria-label={`Download ${rep.title}`}
+                  >
+                    <span>{rep.title}</span>
+                    <Download size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className="report-preview-mini-btn"
+                    onClick={() => setSelectedPreviewReport({
+                      ...rep,
+                      year: '2023-24',
+                      auditor: 'K. S. Singhal & Associates, Chartered Accountants',
+                      pages: '48 Pages',
+                      summary: 'Verified audited outcomes covering enrolled children, retention metrics, and statutory balance sheets.'
+                    })}
+                    title="Preview report summary"
+                    aria-label={`Preview ${rep.title}`}
+                  >
+                    <Eye size={16} /> Preview
+                  </button>
+                </div>
               ))}
             </div>
           </div>
@@ -271,6 +456,17 @@ export default function Impact({ showToast }) {
           </div>
         </div>
       </section>
+
+      {/* Report Preview Modal */}
+      <ReportPreviewModal
+        report={selectedPreviewReport}
+        isOpen={Boolean(selectedPreviewReport)}
+        onClose={() => setSelectedPreviewReport(null)}
+        onDownload={(rep) => {
+          setSelectedPreviewReport(null);
+          handleDownloadReport(rep);
+        }}
+      />
     </main>
   );
 }

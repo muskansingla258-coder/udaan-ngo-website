@@ -363,3 +363,335 @@
 .btn-job-details:hover {
   transform: translateX(4px);
 }
+
+/* ==========================================================================
+   NEW SECTIONS: College Partnerships, Book Drive, Campaigns, Role Matrix
+   ========================================================================== */
+
+/* College Partnerships Grid */
+.college-partnerships-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .college-partnerships-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}
+
+.college-p-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 30px 24px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-fast);
+}
+
+.college-p-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-orange);
+}
+
+.college-p-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--bg-card-warm);
+  color: var(--primary-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.college-p-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.college-p-desc {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.college-p-meta {
+  padding: 10px 14px;
+  background-color: var(--bg-card-warm);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+}
+
+.college-p-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary-orange);
+}
+
+.college-p-btn:hover {
+  text-decoration: underline;
+}
+
+/* Book Donation Drive Banner */
+.book-drive-banner {
+  background: linear-gradient(135deg, #fffdf8 0%, #fff2e6 100%);
+  border: 1.5px solid #fed5be;
+  border-radius: var(--radius-lg);
+  padding: 40px;
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 600px) {
+  .book-drive-banner {
+    padding: 24px 18px;
+  }
+}
+
+.book-drive-content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .book-drive-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-drive-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.book-drive-desc {
+  font-size: 0.94rem;
+  color: var(--text-body);
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.book-wishlist-box {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 20px;
+  border: 1px solid var(--border-light);
+  margin-bottom: 20px;
+}
+
+.book-wishlist-box h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+
+.book-wishlist-list {
+  list-style: disc;
+  padding-left: 20px;
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.book-address-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 24px;
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.book-address-card h4 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.book-address-card p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.book-stat-callout {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 16px;
+  background-color: var(--bg-card-warm);
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--primary-orange);
+}
+
+.stat-callout-number {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-orange);
+}
+
+.stat-callout-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* Active Fundraising Campaigns Grid */
+.gi-campaigns-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 900px) {
+  .gi-campaigns-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+.gi-campaign-card {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all var(--transition-fast);
+}
+
+.gi-campaign-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-orange);
+}
+
+.gi-campaign-badge {
+  margin-bottom: 12px;
+}
+
+.gi-campaign-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.gi-campaign-desc {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.gi-campaign-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.gi-campaign-stats span strong {
+  color: var(--text-dark);
+}
+
+.gi-campaign-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.gi-campaign-actions .btn-primary,
+.gi-campaign-actions .btn-outline {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  text-align: center;
+  justify-content: center;
+}
+
+/* Volunteer Role Comparison Matrix */
+.role-matrix-table-wrap {
+  overflow-x: auto;
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.role-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.role-matrix-table th {
+  background-color: var(--bg-card-warm);
+  color: var(--text-dark);
+  font-weight: 800;
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--border-light);
+  white-space: nowrap;
+}
+
+.role-matrix-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-body);
+  vertical-align: middle;
+}
+
+.role-matrix-table tr:last-child td {
+  border-bottom: none;
+}
+
+.role-matrix-table tr:hover td {
+  background-color: #fffaf5;
+}
+
+.btn-table-action {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: var(--primary-orange);
+  color: #ffffff !important;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.btn-table-action:hover {
+  background-color: var(--primary-orange-hover);
+  transform: translateY(-1px);
+}

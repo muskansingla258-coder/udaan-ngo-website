@@ -1,0 +1,143 @@
+.book-detail-modal {
+  max-width: 680px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+}
+
+.book-modal-grid {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.book-modal-cover {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  background-color: var(--border-light);
+}
+
+.book-modal-badge {
+  margin-bottom: 8px;
+}
+
+.book-modal-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.book-modal-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.book-modal-author strong {
+  color: var(--text-dark);
+}
+
+.book-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  background-color: var(--bg-card-warm);
+  border: 1px solid var(--border-light);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: var(--text-body);
+}
+
+.book-subjects-wrap {
+  margin-bottom: 16px;
+}
+
+.book-subjects-wrap h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.subjects-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.subject-tag {
+  font-size: 0.75rem;
+  background-color: var(--primary-light);
+  color: var(--primary-orange);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+.book-academic-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.book-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.btn-saved {
+  background-color: #16a34a !important;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3) !important;
+}
+
+.btn-openlibrary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 600px) {
+  .book-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .book-modal-cover-col {
+    max-width: 140px;
+    margin: 0 auto;
+  }
+  .book-modal-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .book-modal-actions button,
+  .book-modal-actions a {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}

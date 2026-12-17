@@ -1,0 +1,94 @@
+/* Pagination.css */
+.pagination-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .pagination-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.pagination-info {
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.pagination-info strong {
+  color: #1e293b;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #475569;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  border-color: #e86014;
+  color: #e86014;
+  background-color: #fff7ed;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background-color: #f8fafc;
+}
+
+.pagination-num-btn.active {
+  background-color: #e86014;
+  color: #ffffff;
+  border-color: #e86014;
+  box-shadow: 0 2px 6px rgba(232, 96, 20, 0.25);
+}
+
+.pagination-nav-btn {
+  gap: 0.3rem;
+  padding: 0 0.85rem;
+}
+
+.nav-btn-text {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .nav-btn-text {
+    display: inline;
+  }
+}
+
+.pagination-numbers {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pagination-ellipsis {
+  padding: 0 0.3rem;
+  color: #94a3b8;
+  font-weight: 700;
+}

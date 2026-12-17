@@ -1,0 +1,80 @@
+.job-modal-card {
+  max-width: 580px;
+}
+
+.job-modal-header {
+  margin-bottom: 20px;
+}
+
+.job-modal-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 8px 0 6px;
+}
+
+.job-modal-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.job-modal-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.job-modal-section {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.job-modal-section h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.job-modal-section p {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.6;
+}
+
+.job-requirements-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.job-requirements-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: var(--text-body);
+}
+
+.job-apply-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.job-apply-form h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.btn-submit-job {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+}

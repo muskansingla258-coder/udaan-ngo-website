@@ -1,0 +1,59 @@
+.video-modal-card {
+  max-width: 720px;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0d0c0b;
+  color: #ffffff;
+}
+
+.video-player-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #000000;
+}
+
+.html5-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-controls-overlay {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  display: flex;
+  gap: 12px;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+}
+
+.video-ctrl-btn {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-ctrl-btn:hover {
+  color: var(--primary-orange);
+}
+
+.video-modal-details {
+  padding: 24px 28px;
+}
+
+.video-modal-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.video-modal-desc {
+  font-size: 0.9rem;
+  color: #a89f98;
+  line-height: 1.5;
+}
