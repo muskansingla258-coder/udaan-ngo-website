@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Users, BarChart2, Handshake, CheckCircle2, 
-  ArrowRight, Shield, FileText, PieChart, Sparkles,
-  BookOpen, Target, Activity, ChevronDown, ChevronUp, Layers, Compass
+import {
+  Users, BarChart2, Handshake, CheckCircle2, ArrowRight, Shield,
+  FileText, PieChart, Sparkles, BookOpen, Target, Activity, ChevronDown,
+  ChevronUp, Compass, Heart
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Breadcrumbs from '../components/Breadcrumbs';
