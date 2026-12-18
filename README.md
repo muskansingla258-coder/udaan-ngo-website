@@ -49,11 +49,11 @@ npm run preview
 * **Dynamic, Nested & Protected Routing (`src/App.jsx`):**
   * **Dynamic Routes (`useParams`):** `/what-we-do/:programId` (`src/pages/ProgramDetail.jsx`) and `/our-stories/:storyId` (`src/pages/StoryDetail.jsx`).
   * **Protected Routes:** `src/components/ProtectedRoute.jsx` guards `/volunteer-portal/*`, redirecting unauthenticated visitors to `/volunteer-login` (`src/pages/VolunteerLogin.jsx`) while preserving `location.state.from`.
-  * **Nested Routes (`<Outlet />`):** `/volunteer-portal` (`src/pages/VolunteerPortal.jsx`) nests Overview (`index`), `passport`, and `saved`.
+  * **Nested Routes (`<Outlet />`):** `/volunteer-portal` (`src/pages/VolunteerPortal.jsx`) nests Overview (`index`) and `saved`.
   * **404 & Legacy Redirects:** Wildcard `*` (`src/pages/NotFound.jsx`) and `<Navigate replace />` redirects.
 * **State Architecture:**
   * **Context API (`src/context/AppContext.jsx`):** Saved Open Library books, Calendar RSVPs, and full **CRUD** (`addCustomActivity`, `updateCustomActivity`, `deleteCustomActivity`).
-  * **Redux Toolkit Store (`src/store/volunteerSlice.js` + `src/store/store.js`):** `createSlice` reducers/actions and selectors for Volunteer Passport pledges, monthly hours (`selectTotalHours`), volunteer login session, live Navbar badge (`src/components/Navbar.jsx`) and `VolunteerPledgeModal.jsx`. Components read with `useSelector` and update with `useDispatch`; `<Provider store={store}>` is in `src/main.jsx`. The store saves itself to `localStorage` after every action.
+  * **Redux Toolkit Store (`src/store/volunteerSlice.js` + `src/store/store.js`):** `createSlice` actions (`signInVolunteer`, `signOutVolunteer`) and selectors (`selectIsSignedIn`, `selectVolunteerAccount`) for the Volunteer Portal login session used by `ProtectedRoute`, `VolunteerLogin`, `VolunteerPortal` and the Navbar. Components read with `useSelector` and update with `useDispatch`; `<Provider store={store}>` is in `src/main.jsx`. The store saves itself to `localStorage` after every action.
 * **Controlled Forms & Validation:** Reusable `FormField.jsx`, `SelectField.jsx`, and `TextareaField.jsx` (`src/components/common/`) with touched tracking, email/phone regex checks, and error states across `GetInvolved.jsx`, `Contact.jsx`, `Partners.jsx`, `ActivityFormModal.jsx`, and `VolunteerLogin.jsx`.
 
 ### 3. REST API Integration & Asynchronous Workflows
@@ -70,7 +70,7 @@ npm run preview
   * `RoutingAndCrud.integration.test.jsx` — Integration tests for `ProtectedRoute` + nested portal, `useParams` dynamic routes, and `ActivityCalendar` full Create/Read/Update/Delete flow.
   * `FormsAndLearningHub.test.jsx` — `GetInvolved` validation/submission + `LearningHub` REST API loading, error/retry, and success integration tests.
   * `AppContextAndHelpers.test.jsx` — Context API CRUD/bookmark/RSVP unit tests, `useLocalStorage`, email/phone validation helpers, and `ErrorBoundary` fallback.
-  * `AppRoutes.smoke.test.jsx` — renders the full `<App />` on **every route** (static, dynamic, redirect and 404) and checks that no page crashes, plus a Home → Redux → Navbar badge → Passport modal flow test.
+  * `AppRoutes.smoke.test.jsx` — renders the full `<App />` on **every route** (static, dynamic, redirect and 404) and checks that no page crashes, plus a check that the Home volunteer-role cards link to the Get Involved form.
 * **Code Quality:** ESLint v9 (`eslint.config.js`, `npm run lint`) with React + React Hooks rules — 0 errors, 0 warnings.
 * **Error Handling:** `src/components/ErrorBoundary.jsx` wraps all routed pages so a runtime error (or a failed lazy chunk download) shows a friendly message instead of a blank screen.
 * **Production Optimizations:**
@@ -112,7 +112,7 @@ Udaan/
 ---
 
 ## Suggested Live Demo Flow (Presentation)
-1. **Home (`/`):** Responsive hero, impact counters, pledge volunteer roles directly to the **Redux Passport** (show Navbar counter updating).
+1. **Home (`/`):** Responsive hero, impact counters, volunteer role cards linking to the Get Involved application form.
 2. **What We Do (`/what-we-do` -> `/what-we-do/education`):** Program switcher & dynamic `useParams` detail route.
 3. **Our Stories (`/our-stories` -> `/our-stories/aisha-tech`):** Filter, search, pagination, video modal (`useRef`), and dynamic story URL.
 4. **Activity Calendar (`/activity-calendar`):** Host a new activity (**Create**), edit it (**Update**), search/sort/month-grid (**Read**), RSVP, and delete (**Delete**).

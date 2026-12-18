@@ -12,7 +12,7 @@ navbar, cards, forms and animations are exactly as before. The one new screen (t
 | Area | What exists | Where |
 |---|---|---|
 | Pages | Home, What We Do, Program detail, Our Stories, Story detail, Impact, Get Involved, Contact, Partners, Activity Calendar, Learning Hub, Help, Privacy, Terms, Volunteer Login, Volunteer Portal, 404 | `src/pages/` |
-| Routing | Dynamic routes (`/what-we-do/:programId`, `/our-stories/:storyId`), nested routes with `<Outlet />` (`/volunteer-portal`, `passport`, `saved`), protected route, redirects, 404 | `src/App.jsx`, `src/components/ProtectedRoute.jsx` |
+| Routing | Dynamic routes (`/what-we-do/:programId`, `/our-stories/:storyId`), nested routes with `<Outlet />` (`/volunteer-portal`, `passport`, `saved` — `passport` later removed on request), protected route, redirects, 404 | `src/App.jsx`, `src/components/ProtectedRoute.jsx` |
 | State management | Context API (saved books, RSVPs, activity CRUD) and a Zustand store (volunteer passport, login session) with localStorage persistence — **now replaced by Redux Toolkit, see below** | `src/context/AppContext.jsx`, `src/store/` |
 | Hooks | `useState`, `useEffect`, `useRef`, `useMemo`, `useCallback`, `React.memo`, custom hooks | `src/hooks/`, pages |
 | Forms | Controlled forms with touched tracking, required/email/phone validation and error messages | `GetInvolved`, `Contact`, `Partners`, `ActivityFormModal`, `VolunteerLogin`, `src/components/common/` |
@@ -29,14 +29,18 @@ navbar, cards, forms and animations are exactly as before. The one new screen (t
 0. **Redux Toolkit replaces Zustand** (your request). Redux Toolkit was not in the project before, so it was added
    and Zustand was removed completely (package, store file, tests and all text mentions).
    - `src/store/volunteerSlice.js` – `createSlice` with the actions `signInVolunteer`, `signOutVolunteer`,
-     `openPledgeModal`, `closePledgeModal`, `addPledge`, `removePledge`, `togglePledge`, `clearAllPledges`,
-     `setVolunteerProfile`, and the selectors `selectVolunteer`, `selectPledgedActivities`, `selectIsSignedIn`, `selectTotalHours`.
-   - `src/store/store.js` – `configureStore`, plus `loadVolunteerState` / `saveVolunteerState` so pledges, profile and
-     login still survive a refresh. It uses the same localStorage key as before, so existing saved data is kept.
+     and the selectors `selectIsSignedIn`, `selectVolunteerAccount` (Volunteer Portal login session).
+   - `src/store/store.js` – `configureStore`, plus `loadVolunteerState` / `saveVolunteerState` so the
+     login still survives a refresh. It uses the same localStorage key as before, so existing saved data is kept.
    - `src/main.jsx` – `<Provider store={store}>` around the app.
-   - `Navbar`, `VolunteerPledgeModal`, `ProtectedRoute`, `Home`, `VolunteerLogin`, `VolunteerPortal` now use
+   - `Navbar`, `ProtectedRoute`, `VolunteerLogin`, `VolunteerPortal` now use
      `useSelector` and `useDispatch`. Behaviour is the same. The only visible text changes are the small labels that
-     said "Zustand" (badge in the Passport modal, a tooltip and a portal card note), which now say "Redux".
+     said "Zustand", which now say "Redux".
+0b. **Volunteer Passport feature removed** (your request): the Navbar "Passport" badge, the mobile "My Volunteer Passport"
+   button, the Passport pop-up (`VolunteerPledgeModal`), the `/volunteer-portal/passport` tab and the pledge
+   actions in Redux. The Home "Contribute Your Time & Skills" cards stay, and their button is now a
+   "Volunteer for This Role" link to the Get Involved form. The portal Overview card now shows the signed-in
+   volunteer's name, role and email from Redux.
 1. **Error Boundary** (`src/components/ErrorBoundary.jsx`) – wraps every routed page. If a page throws an error
    (or a lazy-loaded chunk fails to download) the user sees a friendly "Something went wrong / Try Again" message
    instead of a blank white screen. It resets automatically when the user goes to another page.
@@ -44,9 +48,9 @@ navbar, cards, forms and animations are exactly as before. The one new screen (t
    The project now lints with **0 errors and 0 warnings**.
 3. **Git repository with history** – the folder is now a Git repo with one commit per improvement
    (`git log --oneline`), ready to push to GitHub. A proper `.gitignore` was added.
-4. **New automated tests** (49 in total, all passing):
-   - `AppRoutes.smoke.test.jsx` – renders the whole `<App />` on all 15 public routes + 404 + redirect and checks nothing crashes; plus a Home pledge → Redux → Navbar badge → Passport modal (open / Escape close) flow.
-   - `volunteerSlice.test.js` – Redux actions, selectors, login, profile, localStorage save/restore (replaces the old Zustand test).
+4. **New automated tests** (47 in total, all passing):
+   - `AppRoutes.smoke.test.jsx` – renders the whole `<App />` on all 15 public routes + 404 + redirect and checks nothing crashes; plus a check that the Home role cards link to Get Involved.
+   - `volunteerSlice.test.js` – Redux sign-in/sign-out, selectors, defaults, localStorage save/restore (replaces the old Zustand test).
    - `AppContextAndHelpers.test.jsx` – Context API CRUD, bookmarks, RSVPs, `useLocalStorage`, email/phone validation, ErrorBoundary.
    - `hooksAndApi.test.js` – rewritten API tests that **mock** the network (success, error/fallback, bad HTTP status) instead of calling the real internet.
 
@@ -82,13 +86,13 @@ navbar, cards, forms and animations are exactly as before. The one new screen (t
 `IMPLEMENTATION_REPORT.md`.
 
 **Modified:** `package.json`, `package-lock.json`, `README.md`, `src/App.jsx`, `src/main.jsx`,
-`src/context/AppContext.jsx`, `src/services/apiService.js`, `src/components/Navbar.jsx`, `src/components/VolunteerPledgeModal.jsx`, `src/components/ProtectedRoute.jsx`, `src/pages/VolunteerLogin.jsx`, `src/pages/VolunteerPortal.jsx`, `src/pages/LearningHub.jsx`, `src/pages/WhatWeDo.jsx`,
+`src/context/AppContext.jsx`, `src/services/apiService.js`, `src/components/Navbar.jsx`, `src/components/Navbar.css`, `src/pages/VolunteerPortal.css`, `src/pages/Contact.jsx`, `src/components/ProtectedRoute.jsx`, `src/pages/VolunteerLogin.jsx`, `src/pages/VolunteerPortal.jsx`, `src/pages/LearningHub.jsx`, `src/pages/WhatWeDo.jsx`,
 `src/__tests__/hooksAndApi.test.js`, `src/__tests__/FormsAndLearningHub.test.jsx`,
 `src/__tests__/RoutingAndCrud.integration.test.jsx`, and unused-import cleanup in `BookDetailModal`, `Footer`,
 `JobDetailModal`, `SelectField`, `ActivityCalendar`, `Contact`, `GetInvolved`, `Help`, `Home`, `Impact`,
 `NotFound`, `OurStories`, `Partners`, `Privacy`, `Terms`.
 
-**Removed:** `src/store/useVolunteerStore.js` and `src/__tests__/useVolunteerStore.test.js` (Zustand), `src/pages/DonationCentre.jsx`, `src/pages/DonationCentre.css`, `src/pages/Transparency.jsx`,
+**Removed:** `src/components/VolunteerPledgeModal.jsx` and `.css` (Passport pop-up), `src/store/useVolunteerStore.js` and `src/__tests__/useVolunteerStore.test.js` (Zustand), `src/pages/DonationCentre.jsx`, `src/pages/DonationCentre.css`, `src/pages/Transparency.jsx`,
 `src/pages/Transparency.css`, `src/components/DonateModal.jsx`, `src/components/DonateModal.css`,
 `src/data/donationCentreData.js`, `src/data/transparencyData.js`.
 
@@ -111,7 +115,7 @@ Open the extracted `Udaan` folder in VS Code → **Terminal → New Terminal**:
 ```bash
 npm install        # install dependencies (first time only)
 npm run dev        # start the app at http://localhost:3000
-npm test           # run all 49 tests
+npm test           # run all 47 tests
 npm run lint       # ESLint check
 npm run build      # production build into dist/
 npm run preview    # serve the production build locally
@@ -147,7 +151,7 @@ npm run preview    # serve the production build locally
 | useCallback | ✅ | `App.jsx`, `ActivityCalendar.jsx`, `LearningHub.jsx`, `AppContext.jsx` |
 | Custom hooks | ✅ | `useDebounce`, `useLocalStorage`, `useEscapeKey`, `useDocumentTitle` |
 | Dynamic routing | ✅ | `/what-we-do/:programId`, `/our-stories/:storyId` with `useParams` |
-| Nested routing | ✅ | `/volunteer-portal` → index / `passport` / `saved` with `<Outlet />` |
+| Nested routing | ✅ | `/volunteer-portal` → index (Overview) / `saved` with `<Outlet />` |
 | Protected route | ✅ | `ProtectedRoute.jsx` redirects to `/volunteer-login` and returns after sign-in |
 | State management | ✅ | Context API (`AppContext.jsx`) + **Redux Toolkit** (`store/volunteerSlice.js`, `store/store.js`, `useSelector` / `useDispatch`) |
 | Controlled forms with validation | ✅ | `FormField` / `SelectField` / `TextareaField` + `formHelpers.js` in Get Involved, Contact, Partners, Activity form, Volunteer Login |
@@ -171,14 +175,14 @@ npm run preview    # serve the production build locally
 | Error handling | ✅ | `ErrorBoundary`, API try/catch, `useLocalStorage` try/catch |
 | Folder structure & naming | ✅ | `components/`, `pages/`, `context/`, `store/`, `hooks/`, `services/`, `utils/`, `data/`, `__tests__/` |
 | Linting | ✅ | `npm run lint` – 0 errors, 0 warnings |
-| Git commits | ✅ (local) | 11 commits; **you need to push to your GitHub repo** (see README) |
+| Git commits | ✅ (local) | 13 commits; **you need to push to your GitHub repo** (see README) |
 | Builds & deploys | ✅ | `npm run build` passes; `vercel.json` + `_redirects` for SPA routing |
 | Lazy loading / code splitting | ✅ | `React.lazy` + `Suspense` for every page – separate chunk per page in `dist/assets` |
 | Memoisation | ✅ | `React.memo` (`Toast`, `QuizCard`, `Pagination`), `useMemo`, `useCallback` |
 
 ### Component 2.5 & Component 1 – Viva and Presentation
 Use the "Suggested Live Demo Flow" in `README.md`. Good things to explain:
-- why Context API holds shared page data and Redux Toolkit holds the volunteer passport and login (slice → actions → reducer → store → `useSelector` / `useDispatch`);
+- why Context API holds shared page data and Redux Toolkit holds the volunteer login session (slice → actions → reducer → store → `useSelector` / `useDispatch`);
 - how the `ProtectedRoute` + nested `<Outlet />` portal works;
 - the loading / success / empty / error flow in the Learning Hub;
 - how the ErrorBoundary and the smoke test found and prevented the "What We Do" crash.
@@ -187,7 +191,7 @@ Use the "Suggested Live Demo Flow" in `README.md`. Good things to explain:
 
 ## What was verified (and how)
 
-- `npm test` → **7 test files, 49 tests passed** (on Node 22 and Node 20).
+- `npm test` → **7 test files, 47 tests passed** (on Node 22 and Node 20).
 - `npm run lint` → 0 errors, 0 warnings.
 - `npm run build` → successful production build with one chunk per page.
 - `npm run dev` → dev server starts on port 3000 and serves the app.
