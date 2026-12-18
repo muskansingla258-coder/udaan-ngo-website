@@ -4,10 +4,10 @@ import { useDebounce } from '../hooks/useDebounce';
 import {
   fetchWithRetry,
   getChildRightsSpotlight,
-  searchBooksAxios,
+  searchBooks,
+  apiClient,
   fallbackChildRightsFacts
 } from '../services/apiService';
-import axios from 'axios';
 
 describe('useDebounce Hook (Unit Tests)', () => {
   beforeEach(() => {
@@ -62,20 +62,39 @@ describe('apiService REST & Retry Utilities (Unit Tests)', () => {
     expect(apiFn).toHaveBeenCalledTimes(2);
   });
 
-  it('getChildRightsSpotlight returns live data when Axios succeeds and fallback when offline', async () => {
-    const liveData = [{ _id: 'q-1', content: 'Education is power.', author: 'Udaan' }];
-    const getSpy = vi.spyOn(axios, 'get');
-    // Note: apiClient created at module load is an Axios instance; spy on fallback behavior if live fails
+  it('getChildRightsSpotlight maps a live DummyJSON quote (success state)', async () => {
+    vi.spyOn(apiClient, 'get').mockResolvedValue({
+      data: { id: 7, quote: 'Education is power.', author: 'Udaan' }
+    });
+
     const result = await getChildRightsSpotlight();
-    expect(result).toHaveProperty('quote');
-    expect(result).toHaveProperty('source');
-    if (result.isFallback) {
-      expect(fallbackChildRightsFacts.some((f) => f.id === result.id)).toBe(true);
-    }
-    getSpy.mockRestore();
+    expect(result.quote).toBe('Education is power.');
+    expect(result.source).toBe('Udaan');
+    expect(result.isFallback).toBe(false);
   });
 
-  it('searchBooksAxios is defined and returns a promise for Open Library queries', () => {
-    expect(typeof searchBooksAxios).toBe('function');
+  it('getChildRightsSpotlight returns a curated fallback fact when the API fails (error state)', async () => {
+    vi.spyOn(apiClient, 'get').mockRejectedValue(new Error('Network down'));
+
+    const result = await getChildRightsSpotlight();
+    expect(result.isFallback).toBe(true);
+    expect(fallbackChildRightsFacts.some((f) => f.id === result.id)).toBe(true);
+  });
+
+  it('searchBooks returns books and total count from Open Library', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ numFound: 1, docs: [{ key: '/works/OL1W', title: 'Panchatantra' }] })
+    });
+
+    const result = await searchBooks('panchatantra');
+    expect(result.total).toBe(1);
+    expect(result.books[0].title).toBe('Panchatantra');
+    expect(globalThis.fetch).toHaveBeenCalledWith(expect.stringContaining('q=panchatantra'));
+  });
+
+  it('searchBooks throws an error when the server responds with a bad status', async () => {
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: false, status: 500 });
+    await expect(searchBooks('science')).rejects.toThrow('status 500');
   });
 });

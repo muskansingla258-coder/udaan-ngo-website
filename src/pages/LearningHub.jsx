@@ -8,7 +8,7 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Breadcrumbs from '../components/Breadcrumbs';
 import QuizCard from '../components/QuizCard';
 import BookDetailModal from '../components/BookDetailModal';
-import { getChildRightsSpotlight } from '../services/apiService';
+import { getChildRightsSpotlight, searchBooks } from '../services/apiService';
 import { learningTopics, educationalArticles, sampleQuizQuestions } from '../data/learningHubData';
 import { useApp } from '../context/AppContext';
 import { useDebounce } from '../hooks/useDebounce';
@@ -18,7 +18,7 @@ import './LearningHub.css';
  * Learning Hub Page
  * Syllabus Concepts Demonstrated:
  * - Multi-page SPA Navigation (/learning-hub)
- * - REST API integration using window.fetch() with Open Library Search API
+ * - REST API integration using fetch() (Open Library) and Axios (DummyJSON quotes)
  * - Asynchronous lifecycle: Loading, Success, Error/Retry, Empty states
  * - Pagination / Load More
  * - Search Debouncing with custom hook (useDebounce)
@@ -83,15 +83,8 @@ export default function LearningHub({ showToast }) {
     setBookError(null);
 
     try {
-      const url = `https://openlibrary.org/search.json?q=${encodeURIComponent(query)}&page=${pageNum}&limit=12`;
-      const res = await fetch(url);
-      if (!res.ok) {
-        throw new Error(`Open Library API responded with status ${res.status}`);
-      }
-      const data = await res.json();
-      
-      const newDocs = data.docs || [];
-      const total = data.numFound || 0;
+      // REST call lives in the service layer (src/services/apiService.js)
+      const { books: newDocs, total } = await searchBooks(query, pageNum);
       setTotalFound(total);
 
       setBooks((prev) => {
@@ -401,7 +394,7 @@ export default function LearningHub({ showToast }) {
                 <button 
                   type="button" 
                   className="btn-primary" 
-                  onClick={() => fetchBooks(bookQuery, 1, false)}
+                  onClick={() => fetchBooks(debouncedBookQuery, 1, false)}
                 >
                   <RefreshCw size={16} /> Retry Connection
                 </button>

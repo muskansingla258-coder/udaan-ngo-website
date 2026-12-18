@@ -7,11 +7,16 @@ import axios from 'axios';
  * - REST API consumption with Axios
  * - Axios instance configuration with timeouts
  * - Async state, loading states, retry logic, and error handling
+ * - REST API consumption with the native fetch() API
  * - Graceful fallback data ensuring production-grade reliability
  */
 
-// 1. Configured Axios Client
-const apiClient = axios.create({
+// REST API endpoints used by the app
+export const QUOTES_API_URL = 'https://dummyjson.com/quotes/random';
+export const OPEN_LIBRARY_SEARCH_URL = 'https://openlibrary.org/search.json';
+
+// 1. Configured Axios Client (exported so tests can mock it)
+export const apiClient = axios.create({
   timeout: 8000,
   headers: {
     'Accept': 'application/json'
@@ -70,25 +75,29 @@ export async function fetchWithRetry(apiFn, retries = 2, delayMs = 1000) {
 }
 
 /**
- * Fetch Daily Child Welfare & Rights Fact/Quote
+ * Fetch a "Daily Insight" quote from the DummyJSON Quotes REST API (Axios).
+ * Endpoint: GET https://dummyjson.com/quotes/random -> { id, quote, author }
+ * If the API is unreachable, we return one of our own curated child-rights
+ * facts instead, so the page never shows a broken card.
  */
 export async function getChildRightsSpotlight() {
   const fetcher = async () => {
-    // Attempt to fetch public educational quotes from Quotable API or return curated fact
-    const response = await apiClient.get('https://api.quotable.io/quotes/random?tags=education|inspirational', {
-      timeout: 4000
-    });
-      if (response.data && response.data[0]) {
-      return {
-        id: response.data[0]._id,
-        topic: 'Inspirational Wisdom',
-        quote: response.data[0].content,
-        source: response.data[0].author,
-        category: 'Inspiration',
-        isFallback: false
-      };
+    const response = await apiClient.get(QUOTES_API_URL);
+    const { id, quote, author } = response.data || {};
+
+    // Validate the response before using it
+    if (!quote) {
+      throw new Error('Unexpected response format');
     }
-    throw new Error('Unexpected response format');
+
+    return {
+      id: `quote-${id}`,
+      topic: 'Inspirational Wisdom',
+      quote,
+      source: author || 'Unknown',
+      category: 'Inspiration',
+      isFallback: false
+    };
   };
 
   try {
@@ -101,21 +110,23 @@ export async function getChildRightsSpotlight() {
 }
 
 /**
- * Fetch books from Open Library using Axios with pagination and retry
+ * Search children's books using the Open Library Search REST API (native fetch).
+ * Returns { books, total }. Throws an Error if the request fails,
+ * so the calling component can show its error state.
  */
-export async function searchBooksAxios(query, page = 1, limit = 8) {
-  const url = `https://openlibrary.org/search.json`;
-  
-  const fetcher = async () => {
-    const res = await apiClient.get(url, {
-      params: {
-        q: query,
-        page,
-        limit
-      }
-    });
-    return res.data;
-  };
+export async function searchBooks(query, page = 1, limit = 12) {
+  const url = `${OPEN_LIBRARY_SEARCH_URL}?q=${encodeURIComponent(query)}&page=${page}&limit=${limit}`;
 
-  return await fetchWithRetry(fetcher, 1, 1000);
+  const res = await fetch(url);
+
+  // fetch() does NOT throw for 404/500, so we check res.ok ourselves
+  if (!res.ok) {
+    throw new Error(`Open Library API responded with status ${res.status}`);
+  }
+
+  const data = await res.json();
+  return {
+    books: data.docs || [],
+    total: data.numFound || 0
+  };
 }
