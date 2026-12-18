@@ -1,17 +1,12 @@
 import React, { useState } from 'react';
-import { 
-  GraduationCap, Download, CheckSquare, Search, 
-  TrendingUp, Utensils, HeartHandshake, Users, 
-  Activity, ShieldCheck, CheckCircle2, ArrowUpRight,
-  Info, BarChart, Calendar, Eye, Sparkles
+import {
+  GraduationCap, Download, CheckSquare, Search, TrendingUp, Utensils,
+  HeartHandshake, Users, Info, Eye
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Breadcrumbs from '../components/Breadcrumbs';
 import ReportPreviewModal from '../components/ReportPreviewModal';
-import { 
-  impactMetrics, yearlyGrowthData, sdgGoals, 
-  impactReports, impactMethodologies 
-} from '../data/impactData';
+import { yearlyGrowthData, impactReports } from '../data/impactData';
 import './Impact.css';
 
 /**

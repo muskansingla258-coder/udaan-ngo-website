@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Briefcase, MapPin, Clock, CheckCircle2 } from 'lucide-react';
+import { X, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import { appendToStorageList } from '../utils/formHelpers';
 import './JobDetailModal.css';

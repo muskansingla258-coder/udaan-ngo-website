@@ -1,8 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { 
-  Calendar as CalendarIcon, List, ChevronLeft, ChevronRight, 
-  Search, Filter, MapPin, Clock, Users, CheckCircle2, 
-  Trash2, AlertCircle, Info, Sparkles, Plus, Pencil 
+import {
+  Calendar as CalendarIcon, List, ChevronLeft, ChevronRight, Search,
+  MapPin, Clock, Users, CheckCircle2, Trash2, Info, Plus, Pencil
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLocalStorage } from '../hooks/useLocalStorage';

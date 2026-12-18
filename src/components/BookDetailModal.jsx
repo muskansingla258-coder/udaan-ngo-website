@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, BookOpen, Bookmark, BookmarkCheck, ExternalLink, Calendar, Layers, User } from 'lucide-react';
+import { X, Bookmark, BookmarkCheck, ExternalLink, Calendar, Layers, User } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import './BookDetailModal.css';

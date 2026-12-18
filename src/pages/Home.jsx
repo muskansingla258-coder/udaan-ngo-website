@@ -1,11 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Heart, ArrowRight, ChevronDown, ChevronUp, Shield, 
-  Award, CheckCircle2, User, Users, Globe, Building2,
-  Sparkles, Send, BookOpen, Utensils, ShieldAlert, 
-  Laptop, Activity, Home as HomeIcon, Calendar, Clock, 
-  MapPin, Info, UserCheck, Check
+import {
+  Heart, ArrowRight, ChevronDown, ChevronUp, Shield, Award, CheckCircle2,
+  User, Users, Globe, Building2, BookOpen, Utensils, ShieldAlert, Laptop,
+  Activity, Home as HomeIcon, Calendar, MapPin, Info
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useVolunteerStore } from '../store/useVolunteerStore';

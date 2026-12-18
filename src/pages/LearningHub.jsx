@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
-import { 
-  BookOpen, Search, Filter, Bookmark, HelpCircle, 
-  Sparkles, Clock, AlertCircle, RefreshCw, ExternalLink, 
-  ChevronRight, ArrowRight, CheckCircle2, BookmarkCheck, X 
+import {
+  BookOpen, Search, Bookmark, HelpCircle, Sparkles, Clock, AlertCircle,
+  RefreshCw, ExternalLink, ArrowRight, CheckCircle2, BookmarkCheck, X
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -43,7 +42,6 @@ export default function LearningHub({ showToast }) {
   const [books, setBooks] = useState([]);
   const [bookLoading, setBookLoading] = useState(false);
   const [bookError, setBookError] = useState(null);
-  const [page, setPage] = useState(1);
   const [totalFound, setTotalFound] = useState(0);
   const [selectedBook, setSelectedBook] = useState(null);
   const [hasMore, setHasMore] = useState(true);
@@ -105,7 +103,6 @@ export default function LearningHub({ showToast }) {
   useEffect(() => {
     if (activeTab === 'books' && debouncedBookQuery) {
       pageRef.current = 1;
-      setPage(1);
       setHasMore(true);
       fetchBooks(debouncedBookQuery, 1, false);
     }
@@ -122,7 +119,6 @@ export default function LearningHub({ showToast }) {
         if (entries[0].isIntersecting && !isFetchingRef.current && hasMore && books.length > 0) {
           const nextPage = pageRef.current + 1;
           pageRef.current = nextPage;
-          setPage(nextPage);
           fetchBooks(debouncedBookQuery, nextPage, true);
         }
       },

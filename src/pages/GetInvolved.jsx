@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { 
-  Heart, Download, ChevronDown, ChevronUp, Briefcase, 
-  ArrowRight, CheckCircle2, Building, HandHeart, 
-  FileCheck, Sparkles, GraduationCap, BookOpen, Users, 
-  Clock, Laptop, MapPin, Award, Layers, UserCheck
+import {
+  Download, ChevronDown, ChevronUp, ArrowRight, CheckCircle2, HandHeart,
+  FileCheck, GraduationCap, BookOpen, Laptop, MapPin, Award
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { isValidEmail, appendToStorageList } from '../utils/formHelpers';

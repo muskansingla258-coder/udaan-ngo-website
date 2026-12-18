@@ -1,9 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  MapPin, ChevronDown, Play, Quote, Heart, 
-  Sparkles, Filter, Users, Search, Image as ImageIcon,
-  ShieldCheck, ArrowRight, Info, Eye
+import {
+  MapPin, ChevronDown, Play, Heart, Search, Image as ImageIcon,
+  ShieldCheck, ArrowRight, Eye
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useLocalStorage } from '../hooks/useLocalStorage';

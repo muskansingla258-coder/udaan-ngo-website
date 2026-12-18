@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Heart, Send, CheckCircle2, ArrowUp, Github, 
-  Linkedin, Twitter, Instagram, Globe, ShieldCheck 
+import {
+  Send, CheckCircle2, ArrowUp, Github, Linkedin, Twitter, Instagram,
+  ShieldCheck
 } from 'lucide-react';
 import './Footer.css';
 

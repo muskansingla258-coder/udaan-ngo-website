@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  HelpCircle, Search, ChevronDown, ChevronUp, MessageSquare, 
-  Mail, Phone, ArrowRight, HeartHandshake, CheckCircle2 
+import {
+  HelpCircle, Search, ChevronDown, ChevronUp, MessageSquare, Phone,
+  ArrowRight, HeartHandshake
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import Breadcrumbs from '../components/Breadcrumbs';

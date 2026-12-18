@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { 
-  Mail, Phone, MapPin, Clock, Send, CheckCircle2, 
-  HelpCircle, MessageSquare, AlertCircle, HeartHandshake,
+import {
+  Mail, Phone, MapPin, Clock, Send, CheckCircle2, HeartHandshake,
   Building, ChevronDown, ChevronUp, ShieldCheck, Headphones
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';

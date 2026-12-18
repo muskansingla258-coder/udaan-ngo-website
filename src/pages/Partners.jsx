@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Building2, GraduationCap, HeartHandshake, ShieldCheck, 
-  BarChart3, Users, Award, CheckCircle2, Send, ArrowRight,
-  ExternalLink, Sparkles
+import {
+  Building2, GraduationCap, HeartHandshake, ShieldCheck, BarChart3,
+  Users, Award, CheckCircle2, Send, ArrowRight, Sparkles
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { isValidEmail, isValidPhone, appendToStorageList } from '../utils/formHelpers';
