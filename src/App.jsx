@@ -55,7 +55,7 @@ function PageSuspenseFallback() {
  * 
  * State Architecture & Syllabus Concepts:
  * - AppProvider wrapping component tree (Global Context API state for RSVPs, saved books, custom activities)
- * - Zustand Store integration (Volunteer Action Passport, reactive navbar badge, VolunteerPortal auth)
+ * - Redux Toolkit store (Volunteer Action Passport, reactive navbar badge, VolunteerPortal auth)
  * - Dynamic routes with useParams (/our-stories/:storyId, /what-we-do/:programId)
  * - Nested routes with <Outlet /> (/volunteer-portal/*) & ProtectedRoute guard
  * - Performance optimization: React.lazy + Suspense code splitting & memoized Toast/callbacks
@@ -134,7 +134,7 @@ export default function App() {
         {/* Shared Footer */}
         <Footer onSubscribeSuccess={(msg) => showToast(msg, 'success')} />
 
-        {/* Global Zustand Volunteer Passport Modal */}
+        {/* Global Redux Volunteer Passport Modal */}
         <VolunteerPledgeModal showToast={showToast} />
 
         {/* Global Toast Notifications */}

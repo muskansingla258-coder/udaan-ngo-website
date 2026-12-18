@@ -2,7 +2,8 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Navigate } from 'react-router-dom';
 import { ShieldCheck, LogIn, Sparkles, Lock } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useVolunteerStore } from '../store/useVolunteerStore';
+import { useSelector, useDispatch } from 'react-redux';
+import { selectIsSignedIn, signInVolunteer } from '../store/volunteerSlice';
 import { isValidEmail } from '../utils/formHelpers';
 import Breadcrumbs from '../components/Breadcrumbs';
 import FormField from '../components/common/FormField';
@@ -13,13 +14,14 @@ import './VolunteerLogin.css';
  * VolunteerLogin Page
  * Syllabus Concepts Demonstrated:
  * - Protected Route redirect target with `useLocation().state.from`
- * - Controlled form validation + Zustand authentication state
+ * - Controlled form validation + Redux Toolkit authentication state
  */
 export default function VolunteerLogin({ showToast }) {
   useDocumentTitle('Volunteer Portal Sign In');
   const navigate = useNavigate();
   const location = useLocation();
-  const { isVolunteerSignedIn, signInVolunteer } = useVolunteerStore();
+  const isVolunteerSignedIn = useSelector(selectIsSignedIn);
+  const dispatch = useDispatch();
 
   const redirectTo = location.state?.from || '/volunteer-portal';
 
@@ -61,17 +63,17 @@ export default function VolunteerLogin({ showToast }) {
       return;
     }
 
-    signInVolunteer(formData);
+    dispatch(signInVolunteer(formData));
     if (showToast) showToast(`Welcome back, ${formData.name}!`, 'success');
     navigate(redirectTo, { replace: true });
   };
 
   const handleDemoSignIn = () => {
-    signInVolunteer({
+    dispatch(signInVolunteer({
       name: 'Jasmeen Kaur',
       email: 'jasmeen.volunteer@udaanfoundation.org',
       role: 'Youth Chapter Lead'
-    });
+    }));
     if (showToast) showToast('Signed in with demo volunteer pass!', 'success');
     navigate(redirectTo, { replace: true });
   };

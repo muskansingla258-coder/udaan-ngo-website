@@ -6,7 +6,8 @@ import {
   Activity, Home as HomeIcon, Calendar, MapPin, Info
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useVolunteerStore } from '../store/useVolunteerStore';
+import { useSelector, useDispatch } from 'react-redux';
+import { selectPledgedActivities, togglePledge, openPledgeModal } from '../store/volunteerSlice';
 import { programsData } from '../data/programsData';
 import { homeImpactStories } from '../data/storiesData';
 import { sampleCalendarEvents } from '../data/calendarData';
@@ -25,7 +26,10 @@ import './Home.css';
  */
 export default function Home({ onOpenDonate, showToast }) {
   useDocumentTitle('Home');
-  const { togglePledge, isPledged, openPledgeModal } = useVolunteerStore();
+  // Redux: pledged roles from the store + dispatch for actions
+  const pledgedActivities = useSelector(selectPledgedActivities);
+  const dispatch = useDispatch();
+  const isPledged = (id) => pledgedActivities.some((item) => item.id === id);
 
   // State for Accordion expand/collapse
   const [expandedStoryId, setExpandedStoryId] = useState(homeImpactStories[0]?.id || null);
@@ -521,13 +525,15 @@ export default function Home({ onOpenDonate, showToast }) {
                     type="button"
                     className={`btn-support-tier ${pledged ? 'btn-outline' : 'btn-primary'}`}
                     onClick={() => {
-                      const added = togglePledge({
+                      // If it was not pledged before, this click adds it
+                      const added = !pledged;
+                      dispatch(togglePledge({
                         id: item.id,
                         title: item.title,
                         category: item.category,
                         hoursPerMonth: item.hoursPerMonth,
                         location: 'Local Udaan Hub'
-                      });
+                      }));
                       if (showToast) {
                         showToast(
                           added
@@ -545,7 +551,7 @@ export default function Home({ onOpenDonate, showToast }) {
                       type="button"
                       className="btn-link-subtle"
                       style={{ marginTop: '8px', fontSize: '0.82rem', fontWeight: 700, color: '#e86014' }}
-                      onClick={openPledgeModal}
+                      onClick={() => dispatch(openPledgeModal())}
                     >
                       View Passport &rarr;
                     </button>

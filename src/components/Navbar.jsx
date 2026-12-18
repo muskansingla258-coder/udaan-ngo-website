@@ -4,7 +4,8 @@ import {
   Menu, X, Heart, ChevronDown, Calendar,
   BookOpen, Handshake, HelpCircle, ShieldCheck, Award
 } from 'lucide-react';
-import { useVolunteerStore } from '../store/useVolunteerStore';
+import { useSelector, useDispatch } from 'react-redux';
+import { selectVolunteer, openPledgeModal } from '../store/volunteerSlice';
 import './Navbar.css';
 
 const PRIMARY_LINKS = [
@@ -23,7 +24,7 @@ const EXPLORE_LINKS = [
 
 /**
  * Navbar Component
- * Shared navigation header with Explore dropdown, mobile drawer, and Zustand Passport badge.
+ * Shared navigation header with Explore dropdown, mobile drawer, and Redux Passport badge.
  */
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -31,7 +32,9 @@ export default function Navbar() {
   const [isExploreOpen, setIsExploreOpen] = useState(false);
   const dropdownRef = useRef(null);
   const location = useLocation();
-  const { pledgedActivities, openPledgeModal, isVolunteerSignedIn } = useVolunteerStore();
+  // Redux: read volunteer state and get dispatch to send actions
+  const { pledgedActivities, isVolunteerSignedIn } = useSelector(selectVolunteer);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -132,9 +135,9 @@ export default function Navbar() {
           <button
             type="button"
             className="btn-pledge-badge"
-            onClick={openPledgeModal}
+            onClick={() => dispatch(openPledgeModal())}
             aria-label={`Open Volunteer Passport (${pledgedActivities.length} pledged)`}
-            title="View my pledged volunteer roles (Zustand Store)"
+            title="View my pledged volunteer roles (Redux Store)"
           >
             <Award size={16} />
             <span>Passport</span>
@@ -185,7 +188,7 @@ export default function Navbar() {
               className="mobile-pledge-btn"
               onClick={() => {
                 setIsMobileMenuOpen(false);
-                openPledgeModal();
+                dispatch(openPledgeModal());
               }}
             >
               <Award size={18} /> My Volunteer Passport ({pledgedActivities.length})

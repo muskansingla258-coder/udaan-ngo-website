@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navigate, useLocation, Outlet } from 'react-router-dom';
-import { useVolunteerStore } from '../store/useVolunteerStore';
+import { useSelector } from 'react-redux';
+import { selectIsSignedIn } from '../store/volunteerSlice';
 
 /**
  * ProtectedRoute
@@ -10,7 +11,8 @@ import { useVolunteerStore } from '../store/useVolunteerStore';
  * - Supporting both wrapper (`children`) and layout (`<Outlet />`) usage
  */
 export default function ProtectedRoute({ children }) {
-  const isVolunteerSignedIn = useVolunteerStore((state) => state.isVolunteerSignedIn);
+  // Read the login flag from the Redux store
+  const isVolunteerSignedIn = useSelector(selectIsSignedIn);
   const location = useLocation();
 
   if (!isVolunteerSignedIn) {

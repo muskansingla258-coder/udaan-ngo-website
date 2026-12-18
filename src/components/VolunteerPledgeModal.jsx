@@ -1,59 +1,63 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
   X, HeartHandshake, Clock, MapPin, Trash2,
   Sparkles, ShieldCheck, ArrowRight, PlusCircle
 } from 'lucide-react';
+import { useSelector, useDispatch } from 'react-redux';
 import {
-  useVolunteerStore,
   VOLUNTEER_ROLES,
-  PREFERRED_CITIES
-} from '../store/useVolunteerStore';
+  PREFERRED_CITIES,
+  selectVolunteer,
+  selectTotalHours,
+  closePledgeModal,
+  removePledge,
+  clearAllPledges,
+  setVolunteerProfile
+} from '../store/volunteerSlice';
 import { useEscapeKey } from '../hooks/useEscapeKey';
 import './VolunteerPledgeModal.css';
 
 /**
  * VolunteerPledgeModal Component
  * Syllabus Concepts Demonstrated:
- * - Global state management via Zustand (useVolunteerStore)
- * - Atomic selectors, actions, and computed total hours
+ * - Global state management via Redux Toolkit (volunteerSlice)
+ * - useSelector to read state, useDispatch to send actions, computed total hours selector
  * - Accessible modal UX (Escape key, backdrop click, aria-modal)
  * - Controlled inputs synchronized directly with global persisted store
  */
 export default function VolunteerPledgeModal({ showToast }) {
   const {
     isPledgeModalOpen,
-    closePledgeModal,
     pledgedActivities,
-    removePledge,
-    clearAllPledges,
     volunteerRole,
     preferredCity,
-    pledgeNotes,
-    setVolunteerProfile,
-    getTotalHours
-  } = useVolunteerStore();
+    pledgeNotes
+  } = useSelector(selectVolunteer);
+  const totalHours = useSelector(selectTotalHours);
+  const dispatch = useDispatch();
 
-  useEscapeKey(isPledgeModalOpen, closePledgeModal);
+  // useCallback keeps the same function between renders (used by useEscapeKey)
+  const handleClose = useCallback(() => dispatch(closePledgeModal()), [dispatch]);
+
+  useEscapeKey(isPledgeModalOpen, handleClose);
 
   if (!isPledgeModalOpen) return null;
 
-  const totalHours = getTotalHours();
-
   const handleRemove = (id, title) => {
-    removePledge(id);
+    dispatch(removePledge(id));
     if (showToast) showToast(`Removed "${title}" from your Volunteer Passport.`, 'info');
   };
 
   const handleClear = () => {
-    clearAllPledges();
+    dispatch(clearAllPledges());
     if (showToast) showToast('All volunteer pledges cleared.', 'info');
   };
 
   return (
     <div
       className="modal-backdrop"
-      onClick={closePledgeModal}
+      onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="pledge-modal-title"
@@ -62,7 +66,7 @@ export default function VolunteerPledgeModal({ showToast }) {
         <button
           type="button"
           className="modal-close-btn"
-          onClick={closePledgeModal}
+          onClick={handleClose}
           aria-label="Close Volunteer Passport modal"
         >
           <X size={20} />
@@ -70,7 +74,7 @@ export default function VolunteerPledgeModal({ showToast }) {
 
         <div className="pledge-modal-header">
           <span className="badge-pill badge-orange">
-            <Sparkles size={13} /> Zustand Global Store
+            <Sparkles size={13} /> Redux Global Store
           </span>
           <h2 id="pledge-modal-title" className="pledge-modal-title">
             My Volunteer Passport
@@ -96,14 +100,14 @@ export default function VolunteerPledgeModal({ showToast }) {
           </div>
         </div>
 
-        {/* Preferences synced to Zustand */}
+        {/* Preferences synced to the Redux store */}
         <div className="pledge-prefs-grid">
           <div className="pledge-pref-field">
             <label htmlFor="vp-role">Volunteer Profile</label>
             <select
               id="vp-role"
               value={volunteerRole}
-              onChange={(e) => setVolunteerProfile({ volunteerRole: e.target.value })}
+              onChange={(e) => dispatch(setVolunteerProfile({ volunteerRole: e.target.value }))}
             >
               {VOLUNTEER_ROLES.map((role) => (
                 <option key={role} value={role}>{role}</option>
@@ -116,7 +120,7 @@ export default function VolunteerPledgeModal({ showToast }) {
             <select
               id="vp-city"
               value={preferredCity}
-              onChange={(e) => setVolunteerProfile({ preferredCity: e.target.value })}
+              onChange={(e) => dispatch(setVolunteerProfile({ preferredCity: e.target.value }))}
             >
               {PREFERRED_CITIES.map((city) => (
                 <option key={city} value={city}>{city}</option>
@@ -132,7 +136,7 @@ export default function VolunteerPledgeModal({ showToast }) {
             type="text"
             placeholder="e.g., Available Saturdays 10 AM - 2 PM"
             value={pledgeNotes}
-            onChange={(e) => setVolunteerProfile({ pledgeNotes: e.target.value })}
+            onChange={(e) => dispatch(setVolunteerProfile({ pledgeNotes: e.target.value }))}
           />
         </div>
 
@@ -151,7 +155,7 @@ export default function VolunteerPledgeModal({ showToast }) {
             <div className="pledge-empty-box">
               <HeartHandshake size={32} color="#a89f98" />
               <p>No volunteer roles pledged yet. Explore initiatives on the Home or Get Involved page!</p>
-              <Link to="/" className="btn-outline btn-sm" onClick={closePledgeModal}>
+              <Link to="/" className="btn-outline btn-sm" onClick={handleClose}>
                 <PlusCircle size={15} /> Browse Volunteer Roles
               </Link>
             </div>
@@ -186,14 +190,14 @@ export default function VolunteerPledgeModal({ showToast }) {
           <Link
             to="/volunteer-portal/passport"
             className="btn-outline pledge-portal-link"
-            onClick={closePledgeModal}
+            onClick={handleClose}
           >
             <ShieldCheck size={16} /> Open Full Volunteer Portal
           </Link>
           <Link
             to="/get-involved"
             className="btn-primary pledge-apply-link"
-            onClick={closePledgeModal}
+            onClick={handleClose}
           >
             Complete Application <ArrowRight size={16} />
           </Link>

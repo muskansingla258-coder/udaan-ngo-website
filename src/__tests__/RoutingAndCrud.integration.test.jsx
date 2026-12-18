@@ -3,7 +3,9 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { AppProvider } from '../context/AppContext';
-import { useVolunteerStore } from '../store/useVolunteerStore';
+import { Provider } from 'react-redux';
+import { createAppStore } from '../store/store';
+import { initialVolunteerState } from '../store/volunteerSlice';
 import ProtectedRoute from '../components/ProtectedRoute';
 import VolunteerLogin from '../pages/VolunteerLogin';
 import {
@@ -20,28 +22,28 @@ const routerFuture = { v7_startTransition: true, v7_relativeSplatPath: true };
 describe('Integration Tests: Routing, Protected Routes & Calendar CRUD', () => {
   beforeEach(() => {
     localStorage.clear();
-    useVolunteerStore.setState({
-      isVolunteerSignedIn: false,
-      volunteerAccount: null
-    });
   });
 
   it('redirects unauthenticated user from protected route to /volunteer-login and unlocks portal after sign-in', () => {
     const showToast = vi.fn();
+    // Fresh Redux store with a signed-out volunteer
+    const store = createAppStore({ ...initialVolunteerState });
     render(
-      <AppProvider>
-        <MemoryRouter initialEntries={['/volunteer-portal/passport']} future={routerFuture}>
-          <Routes>
-            <Route path="/volunteer-login" element={<VolunteerLogin showToast={showToast} />} />
-            <Route element={<ProtectedRoute />}>
-              <Route path="/volunteer-portal" element={<VolunteerPortalLayout showToast={showToast} />}>
-                <Route index element={<VolunteerDashboardTab />} />
-                <Route path="passport" element={<VolunteerPassportTab showToast={showToast} />} />
+      <Provider store={store}>
+        <AppProvider>
+          <MemoryRouter initialEntries={['/volunteer-portal/passport']} future={routerFuture}>
+            <Routes>
+              <Route path="/volunteer-login" element={<VolunteerLogin showToast={showToast} />} />
+              <Route element={<ProtectedRoute />}>
+                <Route path="/volunteer-portal" element={<VolunteerPortalLayout showToast={showToast} />}>
+                  <Route index element={<VolunteerDashboardTab />} />
+                  <Route path="passport" element={<VolunteerPassportTab showToast={showToast} />} />
+                </Route>
               </Route>
-            </Route>
-          </Routes>
-        </MemoryRouter>
-      </AppProvider>
+            </Routes>
+          </MemoryRouter>
+        </AppProvider>
+      </Provider>
     );
 
     // Protected route redirects to login page

@@ -1,8 +1,10 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { Provider } from 'react-redux';
 import App from '../App';
+import { createAppStore } from '../store/store';
 import * as apiService from '../services/apiService';
 
 // Opt in to React Router v7 behaviour (same as main.jsx)
@@ -29,9 +31,11 @@ const publicPages = [
 
 function renderAt(path) {
   return render(
-    <MemoryRouter initialEntries={[path]} future={routerFuture}>
-      <App />
-    </MemoryRouter>
+    <Provider store={createAppStore()}>
+      <MemoryRouter initialEntries={[path]} future={routerFuture}>
+        <App />
+      </MemoryRouter>
+    </Provider>
   );
 }
 
@@ -83,5 +87,25 @@ describe('App Smoke Test: every route renders without crashing', () => {
     renderAt('/transparency');
     await screen.findByRole('main', {}, { timeout: 10000 });
     expect(screen.queryByText(/Page Not Found/i)).not.toBeInTheDocument();
+  }, 15000);
+
+  it('pledging a role on Home updates the Redux store, Navbar badge and Passport modal', async () => {
+    renderAt('/');
+
+    // Default state: 1 pledged role
+    expect(await screen.findByRole('button', { name: /Open Volunteer Passport \(1 pledged\)/i }, { timeout: 10000 })).toBeInTheDocument();
+
+    // Pledge the first available role on the Home page
+    fireEvent.click(screen.getAllByRole('button', { name: /Pledge This Role/i })[0]);
+    const badge = screen.getByRole('button', { name: /Open Volunteer Passport \(2 pledged\)/i });
+    expect(badge).toBeInTheDocument();
+
+    // Open the passport modal from the Navbar (dispatch(openPledgeModal()))
+    fireEvent.click(badge);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    // Escape closes it (dispatch(closePledgeModal()))
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   }, 15000);
 });

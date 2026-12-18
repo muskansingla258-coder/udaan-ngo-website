@@ -5,11 +5,16 @@ import {
   Clock, MapPin, Trash2, UserCheck, BookOpen, ArrowRight
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useSelector, useDispatch } from 'react-redux';
 import {
-  useVolunteerStore,
   VOLUNTEER_ROLES,
-  PREFERRED_CITIES
-} from '../store/useVolunteerStore';
+  PREFERRED_CITIES,
+  selectVolunteer,
+  selectTotalHours,
+  signOutVolunteer,
+  removePledge,
+  setVolunteerProfile
+} from '../store/volunteerSlice';
 import { useApp } from '../context/AppContext';
 import { sampleCalendarEvents } from '../data/calendarData';
 import Breadcrumbs from '../components/Breadcrumbs';
@@ -20,16 +25,18 @@ import './VolunteerPortal.css';
  * Syllabus Concepts Demonstrated:
  * - React Router Nested Routes & <Outlet />
  * - Protected Route Layout
- * - Combining Zustand global store + Context API state
+ * - Combining Redux Toolkit store + Context API state
  */
 export function VolunteerPortalLayout({ showToast }) {
   useDocumentTitle('Volunteer Portal');
   const navigate = useNavigate();
-  const { volunteerAccount, signOutVolunteer, pledgedActivities, getTotalHours } = useVolunteerStore();
+  const { volunteerAccount, pledgedActivities } = useSelector(selectVolunteer);
+  const totalHours = useSelector(selectTotalHours);
+  const dispatch = useDispatch();
   const { savedBooks, rsvps } = useApp();
 
   const handleSignOut = () => {
-    signOutVolunteer();
+    dispatch(signOutVolunteer());
     if (showToast) showToast('Signed out of Volunteer Portal.', 'info');
     navigate('/volunteer-login');
   };
@@ -55,7 +62,7 @@ export function VolunteerPortalLayout({ showToast }) {
           <div className="vp-header-actions">
             <div className="vp-quick-stat">
               <strong>{pledgedActivities.length}</strong>
-              <span>Pledges ({getTotalHours()} hrs/mo)</span>
+              <span>Pledges ({totalHours} hrs/mo)</span>
             </div>
             <div className="vp-quick-stat">
               <strong>{savedBooks.length + rsvps.length}</strong>
@@ -106,18 +113,19 @@ export function VolunteerPortalLayout({ showToast }) {
  * Nested Index Route: /volunteer-portal
  */
 export function VolunteerDashboardTab() {
-  const { volunteerRole, preferredCity, pledgedActivities, getTotalHours } = useVolunteerStore();
+  const { volunteerRole, preferredCity, pledgedActivities } = useSelector(selectVolunteer);
+  const totalHours = useSelector(selectTotalHours);
   const { savedBooks, rsvps, customActivities } = useApp();
 
   return (
     <div className="vp-overview-grid">
       <div className="vp-card">
         <h3>Active Volunteer Profile</h3>
-        <p className="vp-card-desc">Synchronized via Zustand global store with localStorage persistence.</p>
+        <p className="vp-card-desc">Synchronized via Redux Toolkit store with localStorage persistence.</p>
         <ul className="vp-info-list">
           <li><strong>Track:</strong> {volunteerRole}</li>
           <li><strong>Preferred Hub:</strong> {preferredCity}</li>
-          <li><strong>Monthly Commitment:</strong> {getTotalHours()} hours across {pledgedActivities.length} roles</li>
+          <li><strong>Monthly Commitment:</strong> {totalHours} hours across {pledgedActivities.length} roles</li>
         </ul>
         <Link to="/volunteer-portal/passport" className="btn-primary vp-card-cta">
           Manage Passport <ArrowRight size={16} />
@@ -144,15 +152,9 @@ export function VolunteerDashboardTab() {
  * Nested Route: /volunteer-portal/passport
  */
 export function VolunteerPassportTab({ showToast }) {
-  const {
-    pledgedActivities,
-    removePledge,
-    volunteerRole,
-    preferredCity,
-    pledgeNotes,
-    setVolunteerProfile,
-    getTotalHours
-  } = useVolunteerStore();
+  const { pledgedActivities, volunteerRole, preferredCity, pledgeNotes } = useSelector(selectVolunteer);
+  const totalHours = useSelector(selectTotalHours);
+  const dispatch = useDispatch();
 
   return (
     <div className="vp-passport-wrap">
@@ -160,7 +162,7 @@ export function VolunteerPassportTab({ showToast }) {
         <div className="vp-section-head">
           <div>
             <h2>My Volunteer Passport</h2>
-            <p>Total Monthly Hours Committed: <strong>{getTotalHours()} hrs/mo</strong></p>
+            <p>Total Monthly Hours Committed: <strong>{totalHours} hrs/mo</strong></p>
           </div>
           <Link to="/" className="btn-outline">Browse More Roles</Link>
         </div>
@@ -170,7 +172,7 @@ export function VolunteerPassportTab({ showToast }) {
             <span>Volunteer Track</span>
             <select
               value={volunteerRole}
-              onChange={(e) => setVolunteerProfile({ volunteerRole: e.target.value })}
+              onChange={(e) => dispatch(setVolunteerProfile({ volunteerRole: e.target.value }))}
             >
               {VOLUNTEER_ROLES.map((role) => (
                 <option key={role} value={role}>{role}</option>
@@ -182,7 +184,7 @@ export function VolunteerPassportTab({ showToast }) {
             <span>Preferred City</span>
             <select
               value={preferredCity}
-              onChange={(e) => setVolunteerProfile({ preferredCity: e.target.value })}
+              onChange={(e) => dispatch(setVolunteerProfile({ preferredCity: e.target.value }))}
             >
               {PREFERRED_CITIES.map((city) => (
                 <option key={city} value={city}>{city}</option>
@@ -196,7 +198,7 @@ export function VolunteerPassportTab({ showToast }) {
               type="text"
               placeholder="e.g., Weekends 10 AM - 1 PM"
               value={pledgeNotes}
-              onChange={(e) => setVolunteerProfile({ pledgeNotes: e.target.value })}
+              onChange={(e) => dispatch(setVolunteerProfile({ pledgeNotes: e.target.value }))}
             />
           </label>
         </div>
@@ -219,7 +221,7 @@ export function VolunteerPassportTab({ showToast }) {
                   type="button"
                   className="btn-delete-custom"
                   onClick={() => {
-                    removePledge(act.id);
+                    dispatch(removePledge(act.id));
                     if (showToast) showToast(`Removed "${act.title}" from Passport.`, 'info');
                   }}
                   aria-label={`Remove ${act.title}`}
