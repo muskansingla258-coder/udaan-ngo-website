@@ -7,6 +7,9 @@ import GetInvolved from '../pages/GetInvolved';
 import LearningHub from '../pages/LearningHub';
 import * as apiService from '../services/apiService';
 
+// Opt in to React Router v7 behaviour (same as main.jsx) to avoid console warnings
+const routerFuture = { v7_startTransition: true, v7_relativeSplatPath: true };
+
 describe('GetInvolved Form Validation & Submission (UI Integration)', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -15,7 +18,7 @@ describe('GetInvolved Form Validation & Submission (UI Integration)', () => {
   it('shows field validation errors on invalid submit and persists valid volunteer submission', async () => {
     const showToast = vi.fn();
     render(
-      <MemoryRouter>
+      <MemoryRouter future={routerFuture}>
         <GetInvolved showToast={showToast} />
       </MemoryRouter>
     );
@@ -98,7 +101,7 @@ describe('LearningHub REST API Lifecycle (Loading, Success, Empty, Error & Retry
 
     render(
       <AppProvider>
-        <MemoryRouter>
+        <MemoryRouter future={routerFuture}>
           <LearningHub showToast={showToast} />
         </MemoryRouter>
       </AppProvider>

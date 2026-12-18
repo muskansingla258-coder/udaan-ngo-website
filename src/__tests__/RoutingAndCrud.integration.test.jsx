@@ -14,6 +14,9 @@ import {
 import StoryDetail from '../pages/StoryDetail';
 import ActivityCalendar from '../pages/ActivityCalendar';
 
+// Opt in to React Router v7 behaviour (same as main.jsx) to avoid console warnings
+const routerFuture = { v7_startTransition: true, v7_relativeSplatPath: true };
+
 describe('Integration Tests: Routing, Protected Routes & Calendar CRUD', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -27,7 +30,7 @@ describe('Integration Tests: Routing, Protected Routes & Calendar CRUD', () => {
     const showToast = vi.fn();
     render(
       <AppProvider>
-        <MemoryRouter initialEntries={['/volunteer-portal/passport']}>
+        <MemoryRouter initialEntries={['/volunteer-portal/passport']} future={routerFuture}>
           <Routes>
             <Route path="/volunteer-login" element={<VolunteerLogin showToast={showToast} />} />
             <Route element={<ProtectedRoute />}>
@@ -55,7 +58,7 @@ describe('Integration Tests: Routing, Protected Routes & Calendar CRUD', () => {
 
   it('renders dynamic story details via useParams on /our-stories/:storyId', () => {
     render(
-      <MemoryRouter initialEntries={['/our-stories/aisha-tech']}>
+      <MemoryRouter initialEntries={['/our-stories/aisha-tech']} future={routerFuture}>
         <Routes>
           <Route path="/our-stories/:storyId" element={<StoryDetail />} />
         </Routes>
@@ -72,7 +75,7 @@ describe('Integration Tests: Routing, Protected Routes & Calendar CRUD', () => {
 
     render(
       <AppProvider>
-        <MemoryRouter>
+        <MemoryRouter future={routerFuture}>
           <ActivityCalendar showToast={showToast} />
         </MemoryRouter>
       </AppProvider>

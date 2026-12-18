@@ -1,5 +1,5 @@
 import React, { useState, useCallback, lazy, Suspense } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 
 // Context Provider (Context API for global saved books, RSVPs, custom events)
 import { AppProvider } from './context/AppContext';
@@ -11,6 +11,7 @@ import Toast from './components/Toast';
 import ScrollToTop from './components/ScrollToTop';
 import VolunteerPledgeModal from './components/VolunteerPledgeModal';
 import ProtectedRoute from './components/ProtectedRoute';
+import ErrorBoundary from './components/ErrorBoundary';
 
 // Lazy-loaded Route Pages (Performance Optimization: Code Splitting + Suspense)
 const Home = lazy(() => import('./pages/Home'));
@@ -58,9 +59,14 @@ function PageSuspenseFallback() {
  * - Dynamic routes with useParams (/our-stories/:storyId, /what-we-do/:programId)
  * - Nested routes with <Outlet /> (/volunteer-portal/*) & ProtectedRoute guard
  * - Performance optimization: React.lazy + Suspense code splitting & memoized Toast/callbacks
+ * - ErrorBoundary around routed pages for graceful runtime-error handling
  * - Universal 404 catch-all route & legacy redirects
  */
 export default function App() {
+  // First part of the URL (e.g. "learning-hub") - used to reset the
+  // ErrorBoundary when the user moves to a different page
+  const location = useLocation();
+  const pageKey = location.pathname.split('/')[1];
   const [toast, setToast] = useState({ message: '', type: 'success' });
 
   const showToast = useCallback((message, type = 'success') => {
@@ -82,44 +88,47 @@ export default function App() {
 
         {/* Main Viewport Routed Content with Code-Splitting Suspense */}
         <div className="app-main-content">
-          <Suspense fallback={<PageSuspenseFallback />}>
-            <Routes>
-              {/* Core Platform Routes */}
-              <Route path="/" element={<Home showToast={showToast} />} />
-              <Route path="/what-we-do" element={<WhatWeDo />} />
-              <Route path="/what-we-do/:programId" element={<ProgramDetail />} />
-              <Route path="/our-stories" element={<OurStories />} />
-              <Route path="/our-stories/:storyId" element={<StoryDetail />} />
-              <Route path="/impact" element={<Impact showToast={showToast} />} />
-              <Route path="/get-involved" element={<GetInvolved showToast={showToast} />} />
-              <Route path="/contact" element={<Contact showToast={showToast} />} />
+          {/* ErrorBoundary: shows a friendly message if a page crashes (key resets it on page change) */}
+          <ErrorBoundary key={pageKey}>
+            <Suspense fallback={<PageSuspenseFallback />}>
+              <Routes>
+                {/* Core Platform Routes */}
+                <Route path="/" element={<Home showToast={showToast} />} />
+                <Route path="/what-we-do" element={<WhatWeDo />} />
+                <Route path="/what-we-do/:programId" element={<ProgramDetail />} />
+                <Route path="/our-stories" element={<OurStories />} />
+                <Route path="/our-stories/:storyId" element={<StoryDetail />} />
+                <Route path="/impact" element={<Impact showToast={showToast} />} />
+                <Route path="/get-involved" element={<GetInvolved showToast={showToast} />} />
+                <Route path="/contact" element={<Contact showToast={showToast} />} />
 
-              {/* Feature & Community Routes */}
-              <Route path="/partners" element={<Partners showToast={showToast} />} />
-              <Route path="/activity-calendar" element={<ActivityCalendar showToast={showToast} />} />
-              <Route path="/learning-hub" element={<LearningHub showToast={showToast} />} />
-              <Route path="/help" element={<Help />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
+                {/* Feature & Community Routes */}
+                <Route path="/partners" element={<Partners showToast={showToast} />} />
+                <Route path="/activity-calendar" element={<ActivityCalendar showToast={showToast} />} />
+                <Route path="/learning-hub" element={<LearningHub showToast={showToast} />} />
+                <Route path="/help" element={<Help />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
 
-              {/* Protected Route Gate & Nested Volunteer Portal Routes */}
-              <Route path="/volunteer-login" element={<VolunteerLogin showToast={showToast} />} />
-              <Route element={<ProtectedRoute />}>
-                <Route path="/volunteer-portal" element={<VolunteerPortalLayout showToast={showToast} />}>
-                  <Route index element={<VolunteerDashboardTab />} />
-                  <Route path="passport" element={<VolunteerPassportTab showToast={showToast} />} />
-                  <Route path="saved" element={<VolunteerSavedTab showToast={showToast} />} />
+                {/* Protected Route Gate & Nested Volunteer Portal Routes */}
+                <Route path="/volunteer-login" element={<VolunteerLogin showToast={showToast} />} />
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/volunteer-portal" element={<VolunteerPortalLayout showToast={showToast} />}>
+                    <Route index element={<VolunteerDashboardTab />} />
+                    <Route path="passport" element={<VolunteerPassportTab showToast={showToast} />} />
+                    <Route path="saved" element={<VolunteerSavedTab showToast={showToast} />} />
+                  </Route>
                 </Route>
-              </Route>
 
-              {/* Decommissioned Routes Gracefully Redirected (Zero Broken Links) */}
-              <Route path="/donation-centre" element={<Navigate to="/get-involved" replace />} />
-              <Route path="/transparency" element={<Navigate to="/impact" replace />} />
+                {/* Decommissioned Routes Gracefully Redirected (Zero Broken Links) */}
+                <Route path="/donation-centre" element={<Navigate to="/get-involved" replace />} />
+                <Route path="/transparency" element={<Navigate to="/impact" replace />} />
 
-              {/* Universal 404 Route */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
+                {/* Universal 404 Route */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </div>
 
         {/* Shared Footer */}
