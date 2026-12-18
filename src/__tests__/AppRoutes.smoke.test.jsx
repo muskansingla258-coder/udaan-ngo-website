@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import App from '../App';
@@ -89,23 +89,10 @@ describe('App Smoke Test: every route renders without crashing', () => {
     expect(screen.queryByText(/Page Not Found/i)).not.toBeInTheDocument();
   }, 15000);
 
-  it('pledging a role on Home updates the Redux store, Navbar badge and Passport modal', async () => {
+  it('Home volunteer role cards link to the Get Involved form', async () => {
     renderAt('/');
-
-    // Default state: 1 pledged role
-    expect(await screen.findByRole('button', { name: /Open Volunteer Passport \(1 pledged\)/i }, { timeout: 10000 })).toBeInTheDocument();
-
-    // Pledge the first available role on the Home page
-    fireEvent.click(screen.getAllByRole('button', { name: /Pledge This Role/i })[0]);
-    const badge = screen.getByRole('button', { name: /Open Volunteer Passport \(2 pledged\)/i });
-    expect(badge).toBeInTheDocument();
-
-    // Open the passport modal from the Navbar (dispatch(openPledgeModal()))
-    fireEvent.click(badge);
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
-
-    // Escape closes it (dispatch(closePledgeModal()))
-    fireEvent.keyDown(window, { key: 'Escape' });
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    const links = await screen.findAllByRole('link', { name: /Volunteer for This Role/i }, { timeout: 10000 });
+    expect(links.length).toBeGreaterThan(0);
+    links.forEach((link) => expect(link).toHaveAttribute('href', '/get-involved'));
   }, 15000);
 });

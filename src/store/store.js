@@ -4,21 +4,14 @@ import volunteerReducer, { initialVolunteerState } from './volunteerSlice';
 /**
  * Redux store
  * - configureStore combines our slice reducers and enables Redux DevTools.
- * - The volunteer state is saved to localStorage, so pledges and the login
- *   session survive a page refresh (same storage key the app used before).
+ * - The volunteer login session is saved to localStorage, so the volunteer
+ *   stays signed in after a page refresh.
  */
 
 const STORAGE_KEY = 'udaan_volunteer_store';
 
-// Only these fields are saved (the modal open/close flag is not)
-const SAVED_FIELDS = [
-  'pledgedActivities',
-  'volunteerRole',
-  'preferredCity',
-  'pledgeNotes',
-  'isVolunteerSignedIn',
-  'volunteerAccount'
-];
+// The fields we save to localStorage
+const SAVED_FIELDS = ['isVolunteerSignedIn', 'volunteerAccount'];
 
 // Read saved volunteer data from localStorage (returns undefined if none)
 export function loadVolunteerState() {
@@ -27,7 +20,11 @@ export function loadVolunteerState() {
     if (!saved) return undefined;
     // Data saved by older versions of the app is wrapped in a "state" property
     const data = saved.state || saved;
-    return { ...initialVolunteerState, ...data, isPledgeModalOpen: false };
+    return {
+      ...initialVolunteerState,
+      isVolunteerSignedIn: Boolean(data.isVolunteerSignedIn),
+      volunteerAccount: data.volunteerAccount || null
+    };
   } catch (error) {
     console.warn('Could not read saved volunteer data:', error);
     return undefined;

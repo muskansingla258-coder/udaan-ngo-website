@@ -6,8 +6,6 @@ import {
   Activity, Home as HomeIcon, Calendar, MapPin, Info
 } from 'lucide-react';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { useSelector, useDispatch } from 'react-redux';
-import { selectPledgedActivities, togglePledge, openPledgeModal } from '../store/volunteerSlice';
 import { programsData } from '../data/programsData';
 import { homeImpactStories } from '../data/storiesData';
 import { sampleCalendarEvents } from '../data/calendarData';
@@ -26,10 +24,6 @@ import './Home.css';
  */
 export default function Home({ onOpenDonate, showToast }) {
   useDocumentTitle('Home');
-  // Redux: pledged roles from the store + dispatch for actions
-  const pledgedActivities = useSelector(selectPledgedActivities);
-  const dispatch = useDispatch();
-  const isPledged = (id) => pledgedActivities.some((item) => item.id === id);
 
   // State for Accordion expand/collapse
   const [expandedStoryId, setExpandedStoryId] = useState(homeImpactStories[0]?.id || null);
@@ -513,52 +507,18 @@ export default function Home({ onOpenDonate, showToast }) {
           </div>
 
           <div className="support-tiers-grid">
-            {volunteerInitiatives.map((item) => {
-              const pledged = isPledged(item.id);
-              return (
-                <div key={item.id} className={`support-tier-card ${item.popular ? 'popular-tier' : ''}`}>
-                  {item.popular && <div className="popular-ribbon">Most Needed</div>}
-                  <span className="tier-badge">{item.hoursPerMonth} hrs/mo</span>
-                  <h3 className="support-tier-title">{item.title}</h3>
-                  <p className="support-tier-desc">{item.desc}</p>
-                  <button
-                    type="button"
-                    className={`btn-support-tier ${pledged ? 'btn-outline' : 'btn-primary'}`}
-                    onClick={() => {
-                      // If it was not pledged before, this click adds it
-                      const added = !pledged;
-                      dispatch(togglePledge({
-                        id: item.id,
-                        title: item.title,
-                        category: item.category,
-                        hoursPerMonth: item.hoursPerMonth,
-                        location: 'Local Udaan Hub'
-                      }));
-                      if (showToast) {
-                        showToast(
-                          added
-                            ? `Added "${item.title}" to your Volunteer Passport!`
-                            : `Removed "${item.title}" from your Volunteer Passport.`,
-                          added ? 'success' : 'info'
-                        );
-                      }
-                    }}
-                  >
-                    {pledged ? '✓ Pledged in Passport' : 'Pledge This Role'}
-                  </button>
-                  {pledged && (
-                    <button
-                      type="button"
-                      className="btn-link-subtle"
-                      style={{ marginTop: '8px', fontSize: '0.82rem', fontWeight: 700, color: '#e86014' }}
-                      onClick={() => dispatch(openPledgeModal())}
-                    >
-                      View Passport &rarr;
-                    </button>
-                  )}
-                </div>
-              );
-            })}
+            {volunteerInitiatives.map((item) => (
+              <div key={item.id} className={`support-tier-card ${item.popular ? 'popular-tier' : ''}`}>
+                {item.popular && <div className="popular-ribbon">Most Needed</div>}
+                <span className="tier-badge">{item.hoursPerMonth} hrs/mo</span>
+                <h3 className="support-tier-title">{item.title}</h3>
+                <p className="support-tier-desc">{item.desc}</p>
+                {/* Takes the visitor to the volunteer application form */}
+                <Link to="/get-involved" className="btn-support-tier btn-primary">
+                  Volunteer for This Role
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>

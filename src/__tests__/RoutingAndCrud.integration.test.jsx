@@ -10,8 +10,7 @@ import ProtectedRoute from '../components/ProtectedRoute';
 import VolunteerLogin from '../pages/VolunteerLogin';
 import {
   VolunteerPortalLayout,
-  VolunteerDashboardTab,
-  VolunteerPassportTab
+  VolunteerDashboardTab
 } from '../pages/VolunteerPortal';
 import StoryDetail from '../pages/StoryDetail';
 import ActivityCalendar from '../pages/ActivityCalendar';
@@ -31,13 +30,12 @@ describe('Integration Tests: Routing, Protected Routes & Calendar CRUD', () => {
     render(
       <Provider store={store}>
         <AppProvider>
-          <MemoryRouter initialEntries={['/volunteer-portal/passport']} future={routerFuture}>
+          <MemoryRouter initialEntries={['/volunteer-portal']} future={routerFuture}>
             <Routes>
               <Route path="/volunteer-login" element={<VolunteerLogin showToast={showToast} />} />
               <Route element={<ProtectedRoute />}>
                 <Route path="/volunteer-portal" element={<VolunteerPortalLayout showToast={showToast} />}>
                   <Route index element={<VolunteerDashboardTab />} />
-                  <Route path="passport" element={<VolunteerPassportTab showToast={showToast} />} />
                 </Route>
               </Route>
             </Routes>
@@ -48,14 +46,14 @@ describe('Integration Tests: Routing, Protected Routes & Calendar CRUD', () => {
 
     // Protected route redirects to login page
     expect(screen.getByText(/Volunteer Portal Access/i)).toBeInTheDocument();
-    expect(screen.getByText(/\/volunteer-portal\/passport/i)).toBeInTheDocument();
+    expect(screen.getByText(/\/volunteer-portal/i)).toBeInTheDocument();
 
     // Sign in via one-click demo pass
     fireEvent.click(screen.getByRole('button', { name: /One-Click Demo Volunteer Pass/i }));
 
     // Now inside nested protected route
     expect(screen.getByText(/Welcome, Jasmeen Kaur/i)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /My Volunteer Passport/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Active Volunteer Profile/i })).toBeInTheDocument();
   });
 
   it('renders dynamic story details via useParams on /our-stories/:storyId', () => {

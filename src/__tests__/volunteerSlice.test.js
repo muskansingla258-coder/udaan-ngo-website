@@ -2,17 +2,10 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { createAppStore, loadVolunteerState } from '../store/store';
 import {
   initialVolunteerState,
-  addPledge,
-  removePledge,
-  togglePledge,
-  clearAllPledges,
-  setVolunteerProfile,
   signInVolunteer,
   signOutVolunteer,
-  openPledgeModal,
-  closePledgeModal,
-  selectTotalHours,
-  selectPledgedActivities
+  selectIsSignedIn,
+  selectVolunteerAccount
 } from '../store/volunteerSlice';
 
 describe('volunteerSlice (Redux Toolkit) - unit tests', () => {
@@ -20,81 +13,49 @@ describe('volunteerSlice (Redux Toolkit) - unit tests', () => {
 
   beforeEach(() => {
     localStorage.clear();
-    // A fresh store for every test, starting from the default state
+    // A fresh store for every test, starting signed out
     store = createAppStore({ ...initialVolunteerState });
   });
 
-  it('computes total pledged hours with a selector', () => {
-    expect(selectTotalHours(store.getState())).toBe(8);
+  it('starts signed out', () => {
+    expect(selectIsSignedIn(store.getState())).toBe(false);
+    expect(selectVolunteerAccount(store.getState())).toBeNull();
   });
 
-  it('adds pledges and prevents duplicates', () => {
-    store.dispatch(addPledge({ id: 'v-act-2', title: 'Mobile Health Camp', hoursPerMonth: 6 }));
-    expect(selectPledgedActivities(store.getState())).toHaveLength(2);
-    expect(selectTotalHours(store.getState())).toBe(14);
-
-    // Same id again -> ignored
-    store.dispatch(addPledge({ id: 'v-act-2', title: 'Mobile Health Camp' }));
-    expect(selectPledgedActivities(store.getState())).toHaveLength(2);
-  });
-
-  it('toggles, removes and clears pledges', () => {
-    store.dispatch(togglePledge({ id: 'v-act-3', title: 'Art Therapy', hoursPerMonth: 4 }));
-    expect(selectPledgedActivities(store.getState()).some((p) => p.id === 'v-act-3')).toBe(true);
-
-    store.dispatch(togglePledge({ id: 'v-act-3' }));
-    expect(selectPledgedActivities(store.getState()).some((p) => p.id === 'v-act-3')).toBe(false);
-
-    store.dispatch(removePledge('v-act-1'));
-    expect(selectPledgedActivities(store.getState())).toHaveLength(0);
-
-    store.dispatch(addPledge({ id: 'x', title: 'X' }));
-    store.dispatch(clearAllPledges());
-    expect(selectPledgedActivities(store.getState())).toHaveLength(0);
-  });
-
-  it('manages volunteer login state for protected routes', () => {
+  it('signs a volunteer in and out (used by ProtectedRoute)', () => {
     store.dispatch(signInVolunteer({ name: ' Jasmeen ', email: 'jasmeen@udaan.org', role: 'Youth Lead' }));
-    const signedIn = store.getState().volunteer;
-    expect(signedIn.isVolunteerSignedIn).toBe(true);
-    expect(signedIn.volunteerAccount.name).toBe('Jasmeen');
-    expect(signedIn.volunteerAccount.signedInAt).toBeTruthy();
+    expect(selectIsSignedIn(store.getState())).toBe(true);
+    expect(selectVolunteerAccount(store.getState()).name).toBe('Jasmeen');
+    expect(selectVolunteerAccount(store.getState()).signedInAt).toBeTruthy();
 
     store.dispatch(signOutVolunteer());
-    expect(store.getState().volunteer.isVolunteerSignedIn).toBe(false);
-    expect(store.getState().volunteer.volunteerAccount).toBeNull();
+    expect(selectIsSignedIn(store.getState())).toBe(false);
+    expect(selectVolunteerAccount(store.getState())).toBeNull();
   });
 
-  it('opens/closes the pledge modal and updates the profile', () => {
-    store.dispatch(openPledgeModal());
-    expect(store.getState().volunteer.isPledgeModalOpen).toBe(true);
-    store.dispatch(closePledgeModal());
-    expect(store.getState().volunteer.isPledgeModalOpen).toBe(false);
-
-    store.dispatch(setVolunteerProfile({ preferredCity: 'Mumbai' }));
-    expect(store.getState().volunteer.preferredCity).toBe('Mumbai');
+  it('uses default values when name, email or role are empty', () => {
+    store.dispatch(signInVolunteer({ name: '', email: '' }));
+    const account = selectVolunteerAccount(store.getState());
+    expect(account.name).toBe('Udaan Volunteer');
+    expect(account.role).toBe('Community Mentor');
   });
 
-  it('saves to localStorage and restores the data in a new store', () => {
-    store.dispatch(addPledge({ id: 'v-act-9', title: 'Story Time', hoursPerMonth: 2 }));
-    store.dispatch(openPledgeModal());
+  it('saves the session to localStorage and restores it in a new store', () => {
+    store.dispatch(signInVolunteer({ name: 'Devraj', email: 'devraj@udaan.org', role: 'Mentor' }));
 
     const restored = loadVolunteerState();
-    expect(restored.pledgedActivities).toHaveLength(2);
-    // The modal flag is never restored as "open"
-    expect(restored.isPledgeModalOpen).toBe(false);
+    expect(restored.isVolunteerSignedIn).toBe(true);
 
     const newStore = createAppStore(restored);
-    expect(selectTotalHours(newStore.getState())).toBe(10);
+    expect(selectVolunteerAccount(newStore.getState()).name).toBe('Devraj');
   });
 
-  it('reads data saved by the previous version of the app (wrapped in "state")', () => {
+  it('ignores old pledge data saved by a previous version of the app', () => {
     localStorage.setItem(
       'udaan_volunteer_store',
-      JSON.stringify({ state: { preferredCity: 'Jaipur', pledgedActivities: [] }, version: 0 })
+      JSON.stringify({ state: { pledgedActivities: [{ id: 'x' }], isVolunteerSignedIn: false }, version: 0 })
     );
     const restored = loadVolunteerState();
-    expect(restored.preferredCity).toBe('Jaipur');
-    expect(restored.pledgedActivities).toEqual([]);
+    expect(restored).toEqual({ isVolunteerSignedIn: false, volunteerAccount: null });
   });
 });

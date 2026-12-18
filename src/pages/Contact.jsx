@@ -53,7 +53,7 @@ const contactFaqs = [
   {
     id: 'cf-2',
     q: 'How soon do I receive my volunteer or mentorship onboarding confirmation?',
-    a: 'Onboarding confirmations and volunteer badges are sent to your registered email address within 24 to 48 hours. You can track all your active commitments via your Volunteer Passport.'
+    a: 'Onboarding confirmations and volunteer badges are sent to your registered email address within 24 to 48 hours. You can view your saved books and event RSVPs in the Volunteer Portal.'
   },
   {
     id: 'cf-3',

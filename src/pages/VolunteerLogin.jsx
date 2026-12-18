@@ -91,7 +91,7 @@ export default function VolunteerLogin({ showToast }) {
               </span>
               <h1>Volunteer Portal Access</h1>
               <p>
-                Sign in to access the protected <strong>Volunteer Portal</strong> (nested routes for your Passport, saved Open Library books, and event RSVPs).
+                Sign in to access the protected <strong>Volunteer Portal</strong> (nested routes for your profile overview, saved Open Library books, and event RSVPs).
               </p>
               {location.state?.from && (
                 <div className="vl-redirect-notice">

@@ -9,7 +9,6 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Toast from './components/Toast';
 import ScrollToTop from './components/ScrollToTop';
-import VolunteerPledgeModal from './components/VolunteerPledgeModal';
 import ProtectedRoute from './components/ProtectedRoute';
 import ErrorBoundary from './components/ErrorBoundary';
 
@@ -36,7 +35,6 @@ const lazyNamed = (loader, name) => lazy(() => loader().then((m) => ({ default: 
 // Lazy-loaded Nested Volunteer Portal Components
 const VolunteerPortalLayout = lazyNamed(() => import('./pages/VolunteerPortal'), 'VolunteerPortalLayout');
 const VolunteerDashboardTab = lazyNamed(() => import('./pages/VolunteerPortal'), 'VolunteerDashboardTab');
-const VolunteerPassportTab = lazyNamed(() => import('./pages/VolunteerPortal'), 'VolunteerPassportTab');
 const VolunteerSavedTab = lazyNamed(() => import('./pages/VolunteerPortal'), 'VolunteerSavedTab');
 
 import './App.css';
@@ -55,7 +53,7 @@ function PageSuspenseFallback() {
  * 
  * State Architecture & Syllabus Concepts:
  * - AppProvider wrapping component tree (Global Context API state for RSVPs, saved books, custom activities)
- * - Redux Toolkit store (Volunteer Action Passport, reactive navbar badge, VolunteerPortal auth)
+ * - Redux Toolkit store (Volunteer Portal login session used by ProtectedRoute)
  * - Dynamic routes with useParams (/our-stories/:storyId, /what-we-do/:programId)
  * - Nested routes with <Outlet /> (/volunteer-portal/*) & ProtectedRoute guard
  * - Performance optimization: React.lazy + Suspense code splitting & memoized Toast/callbacks
@@ -115,7 +113,6 @@ export default function App() {
                 <Route element={<ProtectedRoute />}>
                   <Route path="/volunteer-portal" element={<VolunteerPortalLayout showToast={showToast} />}>
                     <Route index element={<VolunteerDashboardTab />} />
-                    <Route path="passport" element={<VolunteerPassportTab showToast={showToast} />} />
                     <Route path="saved" element={<VolunteerSavedTab showToast={showToast} />} />
                   </Route>
                 </Route>
@@ -133,9 +130,6 @@ export default function App() {
 
         {/* Shared Footer */}
         <Footer onSubscribeSuccess={(msg) => showToast(msg, 'success')} />
-
-        {/* Global Redux Volunteer Passport Modal */}
-        <VolunteerPledgeModal showToast={showToast} />
 
         {/* Global Toast Notifications */}
         <Toast message={toast.message} type={toast.type} onClose={closeToast} />

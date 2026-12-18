@@ -2,10 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import {
   Menu, X, Heart, ChevronDown, Calendar,
-  BookOpen, Handshake, HelpCircle, ShieldCheck, Award
+  BookOpen, Handshake, HelpCircle, ShieldCheck
 } from 'lucide-react';
-import { useSelector, useDispatch } from 'react-redux';
-import { selectVolunteer, openPledgeModal } from '../store/volunteerSlice';
+import { useSelector } from 'react-redux';
+import { selectIsSignedIn } from '../store/volunteerSlice';
 import './Navbar.css';
 
 const PRIMARY_LINKS = [
@@ -24,7 +24,7 @@ const EXPLORE_LINKS = [
 
 /**
  * Navbar Component
- * Shared navigation header with Explore dropdown, mobile drawer, and Redux Passport badge.
+ * Shared navigation header with Explore dropdown and mobile drawer.
  */
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -32,9 +32,8 @@ export default function Navbar() {
   const [isExploreOpen, setIsExploreOpen] = useState(false);
   const dropdownRef = useRef(null);
   const location = useLocation();
-  // Redux: read volunteer state and get dispatch to send actions
-  const { pledgedActivities, isVolunteerSignedIn } = useSelector(selectVolunteer);
-  const dispatch = useDispatch();
+  // Redux: is the volunteer signed in? (shown next to the Volunteer Portal link)
+  const isVolunteerSignedIn = useSelector(selectIsSignedIn);
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -118,7 +117,7 @@ export default function Navbar() {
                   <div className="item-icon-wrap"><ShieldCheck size={16} /></div>
                   <div className="item-text">
                     <strong>Volunteer Portal {isVolunteerSignedIn ? '(Active)' : '(Protected)'}</strong>
-                    <span>Nested dashboard & passport</span>
+                    <span>Nested dashboard & saved items</span>
                   </div>
                 </Link>
               </div>
@@ -132,18 +131,6 @@ export default function Navbar() {
 
         {/* CTA Actions */}
         <div className="navbar-actions">
-          <button
-            type="button"
-            className="btn-pledge-badge"
-            onClick={() => dispatch(openPledgeModal())}
-            aria-label={`Open Volunteer Passport (${pledgedActivities.length} pledged)`}
-            title="View my pledged volunteer roles (Redux Store)"
-          >
-            <Award size={16} />
-            <span>Passport</span>
-            <span className="pledge-count-pill">{pledgedActivities.length}</span>
-          </button>
-
           <Link to="/get-involved" className="btn-donate-nav btn-volunteer-nav" aria-label="Volunteer With Us">
             Volunteer With Us
           </Link>
@@ -182,17 +169,6 @@ export default function Navbar() {
               Volunteer Portal (Protected)
             </NavLink>
             <NavLink to="/contact" className={mobileNavClass}>Contact Us</NavLink>
-
-            <button
-              type="button"
-              className="mobile-pledge-btn"
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                dispatch(openPledgeModal());
-              }}
-            >
-              <Award size={18} /> My Volunteer Passport ({pledgedActivities.length})
-            </button>
 
             <Link
               to="/get-involved"

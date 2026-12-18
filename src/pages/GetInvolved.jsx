@@ -221,7 +221,7 @@ export default function GetInvolved({ onOpenDonate, showToast }) {
               )}
             </div>
 
-            {/* Right Column: Volunteer Passport & Volunteer Guide */}
+            {/* Right Column: Volunteer Impact & Volunteer Guide */}
             <div className="gi-right-col">
               {/* Card A: Volunteer Impact Highlights */}
               <div className="mission-fund-card">
