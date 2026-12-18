@@ -1,6 +1,6 @@
 # Udaan Child Welfare Foundation — Front End Engineering-II Project
 
-A responsive, accessible, child-welfare NGO web application built with **React 18**, **React Router v6**, **Vite**, **Zustand**, **Context API**, **Axios**, and **Vitest + React Testing Library**.
+A responsive, accessible, child-welfare NGO web application built with **React 18**, **React Router v6**, **Vite**, **Redux Toolkit**, **Context API**, **Axios**, and **Vitest + React Testing Library**.
 
 ---
 
@@ -53,7 +53,7 @@ npm run preview
   * **404 & Legacy Redirects:** Wildcard `*` (`src/pages/NotFound.jsx`) and `<Navigate replace />` redirects.
 * **State Architecture:**
   * **Context API (`src/context/AppContext.jsx`):** Saved Open Library books, Calendar RSVPs, and full **CRUD** (`addCustomActivity`, `updateCustomActivity`, `deleteCustomActivity`).
-  * **Zustand Global Store (`src/store/useVolunteerStore.js`):** Volunteer Passport pledges, monthly hours calculation, volunteer login session, live Navbar badge (`src/components/Navbar.jsx`), and `VolunteerPledgeModal.jsx`.
+  * **Redux Toolkit Store (`src/store/volunteerSlice.js` + `src/store/store.js`):** `createSlice` reducers/actions and selectors for Volunteer Passport pledges, monthly hours (`selectTotalHours`), volunteer login session, live Navbar badge (`src/components/Navbar.jsx`) and `VolunteerPledgeModal.jsx`. Components read with `useSelector` and update with `useDispatch`; `<Provider store={store}>` is in `src/main.jsx`. The store saves itself to `localStorage` after every action.
 * **Controlled Forms & Validation:** Reusable `FormField.jsx`, `SelectField.jsx`, and `TextareaField.jsx` (`src/components/common/`) with touched tracking, email/phone regex checks, and error states across `GetInvolved.jsx`, `Contact.jsx`, `Partners.jsx`, `ActivityFormModal.jsx`, and `VolunteerLogin.jsx`.
 
 ### 3. REST API Integration & Asynchronous Workflows
@@ -64,13 +64,13 @@ npm run preview
 
 ### 4. Testing, Code Quality & Deployment Optimization
 * **Automated Test Suite (`src/__tests__/`):**
-  * `useVolunteerStore.test.js` — Zustand unit tests (hours calculation, duplicate prevention, toggle, auth state).
+  * `volunteerSlice.test.js` — Redux Toolkit unit tests (actions, selectors, hours calculation, duplicate prevention, toggle, auth state, localStorage save/restore).
   * `hooksAndApi.test.js` — `useDebounce` timer unit test & `apiService` retry/fallback tests.
   * `FormAndPagination.test.jsx` — UI component tests for `FormField`, `Pagination`, and `QuizCard`.
   * `RoutingAndCrud.integration.test.jsx` — Integration tests for `ProtectedRoute` + nested portal, `useParams` dynamic routes, and `ActivityCalendar` full Create/Read/Update/Delete flow.
   * `FormsAndLearningHub.test.jsx` — `GetInvolved` validation/submission + `LearningHub` REST API loading, error/retry, and success integration tests.
   * `AppContextAndHelpers.test.jsx` — Context API CRUD/bookmark/RSVP unit tests, `useLocalStorage`, email/phone validation helpers, and `ErrorBoundary` fallback.
-  * `AppRoutes.smoke.test.jsx` — renders the full `<App />` on **every route** (static, dynamic, redirect and 404) and checks that no page crashes.
+  * `AppRoutes.smoke.test.jsx` — renders the full `<App />` on **every route** (static, dynamic, redirect and 404) and checks that no page crashes, plus a Home → Redux → Navbar badge → Passport modal flow test.
 * **Code Quality:** ESLint v9 (`eslint.config.js`, `npm run lint`) with React + React Hooks rules — 0 errors, 0 warnings.
 * **Error Handling:** `src/components/ErrorBoundary.jsx` wraps all routed pages so a runtime error (or a failed lazy chunk download) shows a friendly message instead of a blank screen.
 * **Production Optimizations:**
@@ -99,7 +99,7 @@ Udaan/
 │   ├── hooks/               # Custom hooks (useDebounce, useLocalStorage, useEscapeKey, useDocumentTitle)
 │   ├── pages/               # One file per route (lazy loaded in App.jsx)
 │   ├── services/apiService.js   # REST API calls (fetch + Axios)
-│   ├── store/useVolunteerStore.js # Zustand store (volunteer passport + login)
+│   ├── store/               # Redux Toolkit: volunteerSlice.js (actions/reducer/selectors) + store.js
 │   ├── utils/formHelpers.js # Validation helpers
 │   ├── App.jsx              # Routes, layout, Suspense + ErrorBoundary
 │   └── main.jsx             # Entry point (BrowserRouter)
@@ -112,7 +112,7 @@ Udaan/
 ---
 
 ## Suggested Live Demo Flow (Presentation)
-1. **Home (`/`):** Responsive hero, impact counters, pledge volunteer roles directly to the **Zustand Passport** (show Navbar counter updating).
+1. **Home (`/`):** Responsive hero, impact counters, pledge volunteer roles directly to the **Redux Passport** (show Navbar counter updating).
 2. **What We Do (`/what-we-do` -> `/what-we-do/education`):** Program switcher & dynamic `useParams` detail route.
 3. **Our Stories (`/our-stories` -> `/our-stories/aisha-tech`):** Filter, search, pagination, video modal (`useRef`), and dynamic story URL.
 4. **Activity Calendar (`/activity-calendar`):** Host a new activity (**Create**), edit it (**Update**), search/sort/month-grid (**Read**), RSVP, and delete (**Delete**).
