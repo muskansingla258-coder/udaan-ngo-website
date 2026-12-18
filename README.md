@@ -4,7 +4,16 @@ A responsive, accessible, child-welfare NGO web application built with **React 1
 
 ---
 
-## Quick Start
+## Prerequisites
+
+* **Node.js 18 or newer** (Node 20 / 22 LTS recommended) — check with `node -v`
+* **npm** (comes with Node.js)
+* No environment variables, API keys or backend server are needed. The two REST APIs used
+  (Open Library and DummyJSON Quotes) are free, public and need no key.
+
+## Quick Start (VS Code terminal)
+
+Open the extracted `Udaan` folder in VS Code, then open **Terminal → New Terminal** and run:
 
 ```bash
 # 1. Install dependencies
@@ -16,10 +25,13 @@ npm run dev
 # 3. Run unit, UI, and integration test suite
 npm test
 
-# 4. Build optimized production bundle (dist/)
+# 4. Check code quality with ESLint
+npm run lint
+
+# 5. Build optimized production bundle (dist/)
 npm run build
 
-# 5. Preview production build locally
+# 6. Preview production build locally
 npm run preview
 ```
 
@@ -46,7 +58,9 @@ npm run preview
 
 ### 3. REST API Integration & Asynchronous Workflows
 * **Fetch API (`src/pages/LearningHub.jsx`):** Open Library Search API with debounced input (`useDebounce`), loading spinner, error banner with **Retry Connection**, empty state, and `IntersectionObserver` infinite scroll.
-* **Axios Client (`src/services/apiService.js`):** Configured Axios instance with timeout, `fetchWithRetry` helper, explicit loading/live/offline-fallback status, and manual refresh in `LearningHub.jsx`.
+* **Service layer (`src/services/apiService.js`):** all REST calls live here.
+  * `searchBooks()` — native `fetch()` call to the Open Library Search API (checks `res.ok`, throws on HTTP errors).
+  * `getChildRightsSpotlight()` — configured Axios instance calling the **DummyJSON Quotes API** (`https://dummyjson.com/quotes/random`) with `fetchWithRetry` and an offline curated-fact fallback, plus manual refresh in `LearningHub.jsx`.
 
 ### 4. Testing, Code Quality & Deployment Optimization
 * **Automated Test Suite (`src/__tests__/`):**
@@ -55,10 +69,45 @@ npm run preview
   * `FormAndPagination.test.jsx` — UI component tests for `FormField`, `Pagination`, and `QuizCard`.
   * `RoutingAndCrud.integration.test.jsx` — Integration tests for `ProtectedRoute` + nested portal, `useParams` dynamic routes, and `ActivityCalendar` full Create/Read/Update/Delete flow.
   * `FormsAndLearningHub.test.jsx` — `GetInvolved` validation/submission + `LearningHub` REST API loading, error/retry, and success integration tests.
+  * `AppContextAndHelpers.test.jsx` — Context API CRUD/bookmark/RSVP unit tests, `useLocalStorage`, email/phone validation helpers, and `ErrorBoundary` fallback.
+  * `AppRoutes.smoke.test.jsx` — renders the full `<App />` on **every route** (static, dynamic, redirect and 404) and checks that no page crashes.
+* **Code Quality:** ESLint v9 (`eslint.config.js`, `npm run lint`) with React + React Hooks rules — 0 errors, 0 warnings.
+* **Error Handling:** `src/components/ErrorBoundary.jsx` wraps all routed pages so a runtime error (or a failed lazy chunk download) shows a friendly message instead of a blank screen.
 * **Production Optimizations:**
   * Route-level **code splitting** with `React.lazy()` and `<Suspense>` in `src/App.jsx`.
   * **Memoization** with `React.memo` (`QuizCard.jsx`, `Pagination.jsx`, `Toast.jsx`) plus `useMemo` & `useCallback`.
-* **Deployment Readiness:** `vite.config.js` (`base: '/'`), `vercel.json`, `public/_redirects` for SPA nested-route refresh support, and `.gitignore`.
+* **Deployment Readiness:** `vite.config.js` (`base: '/'`), `vercel.json` (Vercel), `public/_redirects` (Netlify) for SPA nested-route refresh support, and `.gitignore`.
+* **Git history:** the project is a Git repository (`git log --oneline`) with one commit per improvement. Push it to your GitHub repo with:
+  ```bash
+  git remote add origin https://github.com/<your-username>/udaan.git
+  git push -u origin main
+  ```
+
+---
+
+## Folder Structure
+
+```
+Udaan/
+├── public/_redirects        # Netlify SPA fallback
+├── src/
+│   ├── __tests__/           # Vitest + React Testing Library tests
+│   ├── components/          # Reusable UI (Navbar, Footer, modals, ErrorBoundary, ProtectedRoute)
+│   │   └── common/          # Reusable controlled form fields + Pagination
+│   ├── context/AppContext.jsx   # Context API (saved books, RSVPs, activity CRUD)
+│   ├── data/                # Static content (programs, stories, calendar, FAQs...)
+│   ├── hooks/               # Custom hooks (useDebounce, useLocalStorage, useEscapeKey, useDocumentTitle)
+│   ├── pages/               # One file per route (lazy loaded in App.jsx)
+│   ├── services/apiService.js   # REST API calls (fetch + Axios)
+│   ├── store/useVolunteerStore.js # Zustand store (volunteer passport + login)
+│   ├── utils/formHelpers.js # Validation helpers
+│   ├── App.jsx              # Routes, layout, Suspense + ErrorBoundary
+│   └── main.jsx             # Entry point (BrowserRouter)
+├── eslint.config.js
+├── vite.config.js           # Vite + Vitest config
+├── vercel.json              # Vercel SPA rewrites
+└── IMPLEMENTATION_REPORT.md # What was changed for the viva + rubric checklist
+```
 
 ---
 
@@ -69,4 +118,4 @@ npm run preview
 4. **Activity Calendar (`/activity-calendar`):** Host a new activity (**Create**), edit it (**Update**), search/sort/month-grid (**Read**), RSVP, and delete (**Delete**).
 5. **Learning Hub (`/learning-hub`):** Axios spotlight, debounced Open Library `fetch()` search + infinite scroll + bookmarking, and interactive quiz.
 6. **Volunteer Portal (`/volunteer-portal`):** Show `ProtectedRoute` redirecting to `/volunteer-login`, sign in with Demo Pass, and navigate nested `<Outlet />` tabs.
-7. **Terminal:** Run `npm test` and `npm run build` to demonstrate passing unit/UI/integration tests and code-split build chunks.
+7. **Terminal:** Run `npm test`, `npm run lint` and `npm run build` to demonstrate passing unit/UI/integration tests, clean lint and code-split build chunks.
